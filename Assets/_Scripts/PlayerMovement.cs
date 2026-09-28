@@ -1,6 +1,7 @@
+using System;
 using UnityEngine;
 
-public class PlayerMovement : MonoBehaviour
+public class PlayerMovement : MonoBehaviour, IDamageable
 {
     public static PlayerMovement Instance { get; private set; }
 
@@ -8,6 +9,14 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 movement;
 
     [SerializeField] private float moveSpeed;
+    [SerializeField] private float maxHealth;
+    private float currentHealth;
+
+    private bool hasIframes = false;
+    private float iframeTimer;
+    [SerializeField] private float iframeDuration;
+
+    public Action<float> OnHealthChanged;
 
     private void Awake() {
         rb = GetComponent<Rigidbody2D>();
@@ -15,13 +24,49 @@ public class PlayerMovement : MonoBehaviour
         if (Instance == null) {
             Instance = this;
         }
+
+        currentHealth = maxHealth;
+        iframeTimer = iframeDuration;
+    }
+
+    private void Start() {
+        OnHealthChanged?.Invoke(GetHealthPercentage());
     }
 
     private void Update() {
         movement = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+
+        if (hasIframes) {
+            iframeTimer -= Time.deltaTime;
+
+            if (iframeTimer <= 0) {
+                hasIframes = false;
+                iframeTimer = iframeDuration;
+            }
+        }
     }
 
     private void FixedUpdate() {
         rb.linearVelocity = movement.normalized * Time.fixedDeltaTime * moveSpeed;
+    }
+
+    public void OnDamaged(float damage) {
+
+        if (hasIframes) return;
+
+        currentHealth -= damage;
+        hasIframes = true;
+        OnHealthChanged?.Invoke(GetHealthPercentage());
+        print("Player damaged");
+
+        if (currentHealth <= 0) {
+            //freeze time
+            //show end screen with run stats
+            print("Player dead");
+        }
+    }
+
+    private float GetHealthPercentage() {
+        return currentHealth / maxHealth;
     }
 }

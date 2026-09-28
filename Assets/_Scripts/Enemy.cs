@@ -1,13 +1,19 @@
 using UnityEngine;
 using UnityEngine.PlayerLoop;
 
-public class Enemy : MonoBehaviour
+public class Enemy : MonoBehaviour, IDamageable
 {
     private float moveSpeed;
+    private float damage;
+    private float health;
+    private float attackDelay;
+
     private bool canMove;
     private Rigidbody2D rb;
 
     [SerializeField] private float stopDistance;
+
+    private float attackTimer;
 
     private void Awake() {
         rb = GetComponent<Rigidbody2D>();
@@ -16,8 +22,11 @@ public class Enemy : MonoBehaviour
     }
 
 
-    public void SetMoveSpeed(float speed) {
-        moveSpeed = speed;
+    public void InitialiseStats(float moveSpeed, float damage, float attackDelay, float health) {
+        this.moveSpeed = moveSpeed;
+        this.damage = damage;
+        this.attackDelay = attackDelay;
+        this.health = health;
     }
 
     private void Update() {
@@ -25,10 +34,11 @@ public class Enemy : MonoBehaviour
         Vector2 playerPosition = PlayerMovement.Instance.transform.position;
 
         if (Vector2.Distance(transform.position, playerPosition) >= stopDistance) {
-            canMove = true;
+            //canMove = true;
             
         } else {
-            canMove = false;
+            //canMove = false;
+            Attack();
         }
 
     }
@@ -46,5 +56,22 @@ public class Enemy : MonoBehaviour
         Vector2 targetPosition = Vector2.MoveTowards(rb.position, playerPosition, moveSpeed * Time.fixedDeltaTime);
 
         rb.MovePosition(targetPosition);
+    }
+
+    private void Attack() {
+        attackTimer -= Time.deltaTime;
+
+        if (attackTimer < 0) {
+            PlayerMovement.Instance.OnDamaged(damage);
+            attackTimer = attackDelay;
+        }
+    }
+
+    public void OnDamaged(float damage) {
+        health -= damage;
+
+        if (health <= 0) {
+            Destroy(gameObject);
+        }
     }
 }

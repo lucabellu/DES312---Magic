@@ -8,6 +8,9 @@ public class EnemySpawner : MonoBehaviour
 
     [SerializeField] private GameObject enemyPrefab;
     [SerializeField] private float enemyMoveSpeed;
+    [SerializeField] private float enemyAttackDelay;
+    [SerializeField] private float enemyDamage;
+    [SerializeField] private float enemyHealth;
 
     private void Awake() {
         enemySpawnTimer = timeBetweenEnemySpawns;
@@ -27,6 +30,6 @@ public class EnemySpawner : MonoBehaviour
         Vector2 spawnPosition = playerPosition + Random.onUnitCircle * spawnRadius;
 
         GameObject enemy = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
-        enemy.GetComponent<Enemy>().SetMoveSpeed(enemyMoveSpeed);
+        enemy.GetComponent<Enemy>().InitialiseStats(enemyMoveSpeed, enemyDamage, enemyAttackDelay, enemyHealth);
     }
 }

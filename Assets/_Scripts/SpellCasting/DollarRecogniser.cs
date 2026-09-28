@@ -208,7 +208,7 @@ public class DollarRecognizer {
         if (bestIndex < 0)
             return Result.None;
         else
-            return new Result(_library[bestIndex], Mathf.Clamp01(1f - (bestDist / Mathf.PI)), (_library[bestIndex].Angle - angle) * Mathf.Rad2Deg);
+            return new Result(_library[bestIndex], Mathf.Pow(Mathf.Clamp01(1f - (bestDist / Mathf.PI)), 2), (_library[bestIndex].Angle - angle) * Mathf.Rad2Deg);
     }
 
     protected static Vector2[] resample(IEnumerable<Vector2> points, int targetCount) {
