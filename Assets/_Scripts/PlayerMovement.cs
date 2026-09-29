@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerMovement : MonoBehaviour, IDamageable
 {
@@ -63,6 +64,7 @@ public class PlayerMovement : MonoBehaviour, IDamageable
             //freeze time
             //show end screen with run stats
             print("Player dead");
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
     }
 

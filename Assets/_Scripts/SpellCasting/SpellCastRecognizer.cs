@@ -43,10 +43,10 @@ public class SpellCastRecognizer : MonoBehaviour {
 
         if (castResult.Match == null) return;
 
-        //if (castResult.Score <= spellActivateThreshold) {
+        if (castResult.Score <= spellActivateThreshold) {
             //fail effect
-            //return;
-        //}
+            return;
+        }
 
         spellLookup.TryGetValue(castResult.Match.Name, out SpellTemplate spell);
 

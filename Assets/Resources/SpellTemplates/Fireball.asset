@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f59da5718d519ce41841e1d895150079, type: 3}
+  m_Name: Fireball
+  m_EditorClassIdentifier: Assembly-CSharp::SpellTemplate
+  spellName: Fireball
+  description: 
+  spellType: 1
+  powerCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0.7
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 5
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  points:
+  - {x: 436.2, y: 301.59998}
+  - {x: 440.2, y: 304.8}
+  - {x: 444.2, y: 309.59998}
+  - {x: 448.2, y: 313.59998}
+  - {x: 453.8, y: 319.99997}
+  - {x: 458.60004, y: 327.19998}
+  - {x: 463.40002, y: 335.99997}
+  - {x: 469.8, y: 346.4}
+  - {x: 475.40002, y: 355.99997}
+  - {x: 482.60004, y: 368.8}
+  - {x: 489.8, y: 379.99997}
+  - {x: 495.40002, y: 392.8}
+  - {x: 500.2, y: 403.19998}
+  - {x: 504.2, y: 411.99997}
+  - {x: 507.40002, y: 420.8}
+  - {x: 510.60004, y: 427.99997}
+  - {x: 513, y: 435.19998}
+  - {x: 515.4, y: 442.4}
+  - {x: 517.8, y: 448.8}
+  - {x: 519.4, y: 453.59998}
+  - {x: 521.8, y: 457.59998}
+  - {x: 522.60004, y: 462.39996}
+  - {x: 524.2, y: 465.59998}
+  - {x: 525, y: 468}
+  - {x: 528.2, y: 463.19998}
+  - {x: 529.8, y: 458.4}
+  - {x: 531.4, y: 450.4}
+  - {x: 533.8, y: 443.19998}
+  - {x: 537.8, y: 432.8}
+  - {x: 541, y: 422.4}
+  - {x: 544.2, y: 412.8}
+  - {x: 548.2, y: 399.19998}
+  - {x: 552.2, y: 390.4}
+  - {x: 556.2, y: 379.99997}
+  - {x: 560.2, y: 371.19998}
+  - {x: 563.4, y: 364.8}
+  - {x: 565.8, y: 357.59998}
+  - {x: 568.2, y: 351.19998}
+  - {x: 571.4, y: 345.59998}
+  - {x: 574.60004, y: 339.99997}
+  - {x: 576.2, y: 335.19998}
+  - {x: 578.60004, y: 331.99997}
+  - {x: 581, y: 327.99997}
+  - {x: 582.60004, y: 324.8}
+  - {x: 583.4, y: 322.4}
+  - {x: 585, y: 320.8}

@@ -17,5 +17,6 @@ public class SpellTemplate : ScriptableObject {
 }
 
 public enum SpellType {
+    None,
     Fireball,
 }

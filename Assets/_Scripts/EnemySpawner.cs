@@ -1,7 +1,11 @@
+using System.Collections.Generic;
+using System.Xml.Linq;
 using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
 {
+    public static EnemySpawner Instance { get; private set; }
+
     [SerializeField] private float timeBetweenEnemySpawns;
     private float enemySpawnTimer;
     [SerializeField] private float spawnRadius;
@@ -12,7 +16,14 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private float enemyDamage;
     [SerializeField] private float enemyHealth;
 
+    public List<Transform> Enemies;
+
     private void Awake() {
+
+        if (Instance == null) {
+            Instance = this;
+        }
+
         enemySpawnTimer = timeBetweenEnemySpawns;
     }
 
@@ -31,5 +42,6 @@ public class EnemySpawner : MonoBehaviour
 
         GameObject enemy = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
         enemy.GetComponent<Enemy>().InitialiseStats(enemyMoveSpeed, enemyDamage, enemyAttackDelay, enemyHealth);
+        Enemies.Add(enemy.transform);
     }
 }

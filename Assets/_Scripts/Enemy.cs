@@ -71,6 +71,7 @@ public class Enemy : MonoBehaviour, IDamageable
         health -= damage;
 
         if (health <= 0) {
+            EnemySpawner.Instance.Enemies.Remove(transform);
             Destroy(gameObject);
         }
     }
