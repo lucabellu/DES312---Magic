@@ -19,8 +19,11 @@ public class PlayerMovement : MonoBehaviour, IDamageable
 
     public Action<float> OnHealthChanged;
 
+    private SpriteRenderer playerSprite;
+
     private void Awake() {
         rb = GetComponent<Rigidbody2D>();
+        playerSprite = GetComponentInChildren<SpriteRenderer>();
 
         if (Instance == null) {
             Instance = this;
@@ -36,6 +39,7 @@ public class PlayerMovement : MonoBehaviour, IDamageable
 
     private void Update() {
         movement = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+        playerSprite.flipX = movement.x < 0f;
 
         if (hasIframes) {
             iframeTimer -= Time.deltaTime;
@@ -58,12 +62,10 @@ public class PlayerMovement : MonoBehaviour, IDamageable
         currentHealth -= damage;
         hasIframes = true;
         OnHealthChanged?.Invoke(GetHealthPercentage());
-        print("Player damaged");
 
         if (currentHealth <= 0) {
             //freeze time
             //show end screen with run stats
-            print("Player dead");
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
     }

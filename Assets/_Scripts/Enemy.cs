@@ -15,8 +15,11 @@ public class Enemy : MonoBehaviour, IDamageable
 
     private float attackTimer;
 
+    private SpriteRenderer spriteRenderer;
+
     private void Awake() {
         rb = GetComponent<Rigidbody2D>();
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
         canMove = true;
     }
@@ -40,7 +43,6 @@ public class Enemy : MonoBehaviour, IDamageable
             //canMove = false;
             Attack();
         }
-
     }
 
     private void FixedUpdate() {
@@ -56,6 +58,10 @@ public class Enemy : MonoBehaviour, IDamageable
         Vector2 targetPosition = Vector2.MoveTowards(rb.position, playerPosition, moveSpeed * Time.fixedDeltaTime);
 
         rb.MovePosition(targetPosition);
+
+        Vector2 movement = playerPosition - targetPosition;
+
+        spriteRenderer.flipX = movement.x < 0f;
     }
 
     private void Attack() {
@@ -74,5 +80,9 @@ public class Enemy : MonoBehaviour, IDamageable
             EnemySpawner.Instance.Enemies.Remove(transform);
             Destroy(gameObject);
         }
+    }
+
+    public void SetSprite(Sprite sprite) {
+        spriteRenderer.sprite = sprite;
     }
 }

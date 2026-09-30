@@ -18,6 +18,8 @@ public class EnemySpawner : MonoBehaviour
 
     public List<Transform> Enemies;
 
+    [SerializeField] private List<Sprite> enemySprites;
+
     private void Awake() {
 
         if (Instance == null) {
@@ -40,8 +42,19 @@ public class EnemySpawner : MonoBehaviour
         Vector2 playerPosition = PlayerMovement.Instance.transform.position;
         Vector2 spawnPosition = playerPosition + Random.onUnitCircle * spawnRadius;
 
-        GameObject enemy = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
-        enemy.GetComponent<Enemy>().InitialiseStats(enemyMoveSpeed, enemyDamage, enemyAttackDelay, enemyHealth);
+        GameObject enemyPrefab = Instantiate(this.enemyPrefab, spawnPosition, Quaternion.identity);
+        Enemy enemy = enemyPrefab.GetComponent<Enemy>();
+        enemy.InitialiseStats(enemyMoveSpeed, enemyDamage, enemyAttackDelay, enemyHealth);
+        enemy.SetSprite(SetEnemySprite());
+
         Enemies.Add(enemy.transform);
+
+
+        
+    }
+
+    private Sprite SetEnemySprite() {
+        int randomIndex = Random.Range(0, enemySprites.Count);
+        return enemySprites[randomIndex];
     }
 }
