@@ -34,6 +34,12 @@ public class SpellCastRecognizer : MonoBehaviour {
 
         foreach ( SpellTemplate spell in knownSpells ) {
             dollarRecognizer.SavePattern(spell.name, spell.points);
+
+            List<Vector2> reversed = new List<Vector2>(spell.points);
+            reversed.Reverse();
+            dollarRecognizer.SavePattern(spell.name, reversed);
+
+
             spellLookup.Add(spell.spellName, spell);
         }
     }

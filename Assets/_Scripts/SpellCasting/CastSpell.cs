@@ -1,10 +1,13 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class CastSpell : MonoBehaviour
 {
     [SerializeField] private SpellCastRecognizer spellCastRecognizer;
     [SerializeField] private GameObject fireballProjectile;
+
+    [SerializeField] private Camera camera;
 
     private void OnEnable() {
         spellCastRecognizer.SpellCast += SpellCastRecognizer_SpellCast;
@@ -25,6 +28,9 @@ public class CastSpell : MonoBehaviour
         switch (spellType) {
             case SpellType.Fireball:
                 Fireball(power);
+                break;
+            case SpellType.Teleport:
+                Teleport();
                 break;
         }
     }
@@ -53,5 +59,14 @@ public class CastSpell : MonoBehaviour
         Fireball fireball = fireballProjectile.GetComponent<Fireball>();
         fireball.power = power;
         fireball.target = GetClosestEnemy(EnemySpawner.Instance.Enemies);
+    }
+
+    private void Teleport() {
+        transform.position = camera.ScreenToWorldPoint(Input.mousePosition);
+        transform.position = new Vector3(transform.position.x, transform.position.y, 0);
+    }
+
+    private void Update() {
+        if (Input.GetKeyDown(KeyCode.K)) Teleport();
     }
 }

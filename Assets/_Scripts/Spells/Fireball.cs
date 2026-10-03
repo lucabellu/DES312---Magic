@@ -16,11 +16,13 @@ public class Fireball : MonoBehaviour
     }
 
     private void Start() {
-        poweredDamage = baseSpeed + power * 5;
-        poweredSpeed = poweredSpeed + power * 5;
+        poweredDamage = baseDamage + power * 5;
+        poweredSpeed = baseSpeed + power * 5;
 
         rb.linearVelocity = (target.position - transform.position).normalized * poweredSpeed;
         Destroy(gameObject, 10f);
+
+        print($"Powered speed: {poweredSpeed}, linearVelocity: {rb.linearVelocity}");
     }
 
     private void OnTriggerEnter2D(Collider2D collision) {
