@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class CastSpell : MonoBehaviour
@@ -8,6 +7,8 @@ public class CastSpell : MonoBehaviour
     [SerializeField] private GameObject fireballProjectile;
 
     [SerializeField] private Camera camera;
+
+    public List<SpellType> activeScrolls;
 
     private void OnEnable() {
         spellCastRecognizer.SpellCast += SpellCastRecognizer_SpellCast;
@@ -19,9 +20,25 @@ public class CastSpell : MonoBehaviour
 
     private void SpellCastRecognizer_SpellCast(SpellTemplate spell, float score) {
 
+        if (spell.spellType == SpellType.Heal) { // for 1 use consumable scroll spells
+            if (!CanCastSpell(spell)) {
+                print($"Tried to cast {spell.spellType} without a scroll for it");
+                return;
+            }
+        }
+
         float power = spell.EvaluatePower(score);
         Debug.Log($"Cast {spell.spellName} at {score} strength");
         ActivateSpell(spell.spellType, power);
+    }
+
+    private bool CanCastSpell(SpellTemplate spell) {
+        if (activeScrolls.Contains(SpellType.Heal)) {
+            activeScrolls.Remove(SpellType.Heal);
+            return true;
+        }
+
+        return false;
     }
 
     private void ActivateSpell(SpellType spellType, float power) {
@@ -31,6 +48,9 @@ public class CastSpell : MonoBehaviour
                 break;
             case SpellType.Teleport:
                 Teleport();
+                break;
+            case SpellType.Heal:
+                Heal(power);
                 break;
         }
     }
@@ -66,7 +86,7 @@ public class CastSpell : MonoBehaviour
         transform.position = new Vector3(transform.position.x, transform.position.y, 0);
     }
 
-    private void Update() {
-        if (Input.GetKeyDown(KeyCode.K)) Teleport();
+    private void Heal(float power) {
+        PlayerMovement.Instance.Heal(10 + power * 10);
     }
 }

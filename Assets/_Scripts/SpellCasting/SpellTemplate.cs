@@ -20,4 +20,5 @@ public enum SpellType {
     None,
     Fireball,
     Teleport,
+    Heal,
 }

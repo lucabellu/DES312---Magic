@@ -70,6 +70,11 @@ public class PlayerMovement : MonoBehaviour, IDamageable
         }
     }
 
+    public void Heal(float health) {
+        currentHealth += health;
+        OnHealthChanged?.Invoke(GetHealthPercentage());
+    }
+
     private float GetHealthPercentage() {
         return currentHealth / maxHealth;
     }
