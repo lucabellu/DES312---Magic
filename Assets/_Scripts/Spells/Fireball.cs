@@ -21,8 +21,6 @@ public class Fireball : MonoBehaviour
 
         rb.linearVelocity = (target.position - transform.position).normalized * poweredSpeed;
         Destroy(gameObject, 10f);
-
-        print($"Powered speed: {poweredSpeed}, linearVelocity: {rb.linearVelocity}");
     }
 
     private void OnTriggerEnter2D(Collider2D collision) {

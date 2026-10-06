@@ -5,6 +5,7 @@ public class CastSpell : MonoBehaviour
 {
     [SerializeField] private SpellCastRecognizer spellCastRecognizer;
     [SerializeField] private GameObject fireballProjectile;
+    [SerializeField] private GameObject orbitPrefab;
 
     [SerializeField] private Camera camera;
 
@@ -52,6 +53,10 @@ public class CastSpell : MonoBehaviour
             case SpellType.Heal:
                 Heal(power);
                 break;
+            case SpellType.Orbit:
+                Orbit(power);
+                break;
+
         }
     }
 
@@ -88,5 +93,11 @@ public class CastSpell : MonoBehaviour
 
     private void Heal(float power) {
         PlayerMovement.Instance.Heal(10 + power * 10);
+    }
+
+    private void Orbit(float power) {
+        GameObject orbitPrefab = Instantiate(this.orbitPrefab);
+        RotatingOrb orb = orbitPrefab.GetComponent<RotatingOrb>();
+        orb.power = power; 
     }
 }

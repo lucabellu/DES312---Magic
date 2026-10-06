@@ -1703,9 +1703,9 @@ GameObject:
   m_Component:
   - component: {fileID: 2069322186}
   - component: {fileID: 2069322185}
+  - component: {fileID: 2069322187}
   - component: {fileID: 2069322189}
   - component: {fileID: 2069322188}
-  - component: {fileID: 2069322187}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1727,6 +1727,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CastSpell
   spellCastRecognizer: {fileID: 363745720}
   fireballProjectile: {fileID: 3681074501618435878, guid: e7e4e12ff49b9a34b8c42e8b898caf3b, type: 3}
+  orbitPrefab: {fileID: 8733524706302914222, guid: e957c1303a911794284bb562499f904e, type: 3}
   camera: {fileID: 1154535551}
   activeScrolls: 
 --- !u!4 &2069322186
@@ -1758,7 +1759,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 825a60612fc63ac44a17ec5c9dd38a4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  moveSpeed: 300
+  moveSpeed: 400
   maxHealth: 100
   iframeDuration: 1
 --- !u!61 &2069322188
