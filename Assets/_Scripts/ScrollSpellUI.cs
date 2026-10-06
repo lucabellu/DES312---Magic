@@ -26,29 +26,16 @@ public class ScrollSpellUI : MonoBehaviour
                 print("Adding scroll");
                 GameObject scroll = Instantiate(scrollPrefab);
                 ScrollSpell spell = scroll.GetComponent<ScrollSpell>();
+                spell.spellType = spellType;
                 scroll.transform.SetParent(layoutGroup.transform, false);
                 scrolls.Add(spell);
                 //add logic to change sprite based on spell type
                 break;
             case ScrollUI.Remove:
-                //find scroll in the list with the same input spell type
-                //remove from the list and destroy
-                ScrollSpell removedScroll = UsedScroll(scrolls, spellType);
-
-                scrolls.Remove(UsedScroll(scrolls, spellType));
-                //Destroy(removedScroll.gameObject);
+                ScrollSpell removedScroll = scrolls.Find(scroll => scroll.spellType == spellType);
+                scrolls.Remove(removedScroll);
+                Destroy(removedScroll.gameObject);
                 break;
         }
-    }
-
-    private ScrollSpell UsedScroll(List<ScrollSpell> scrolls, SpellType spellType) {
-        foreach (ScrollSpell spell in scrolls) {
-            if (spell.spellType == spellType) {
-                print(spell);
-                return spell;
-            }
-        }
-
-        return null;
     }
 }

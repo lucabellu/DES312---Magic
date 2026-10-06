@@ -1611,6 +1611,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1772719487}
   - component: {fileID: 1772719488}
+  - component: {fileID: 1772719489}
   m_Layer: 5
   m_Name: ScrollUI
   m_TagString: Untagged
@@ -1663,6 +1664,20 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &1772719489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1772719486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5833f1fea78e73e4487330414b01bf84, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScrollSpellUI
+  scrollPrefab: {fileID: 7664486282771407381, guid: 66b8228bf3904db4a9a8802b461baf33, type: 3}
+  scrolls: []
 --- !u!1 &1777498512
 GameObject:
   m_ObjectHideFlags: 0
