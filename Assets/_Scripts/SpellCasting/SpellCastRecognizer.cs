@@ -5,7 +5,6 @@ using UnityEngine;
 public class SpellCastRecognizer : MonoBehaviour {
     [SerializeField] private StrokeInput strokeInput;
     [SerializeField] private List<SpellTemplate> knownSpells;
-    [SerializeField] private float spellActivateThreshold = 0.6f;
 
     private DollarRecognizer dollarRecognizer;
 
@@ -49,12 +48,12 @@ public class SpellCastRecognizer : MonoBehaviour {
 
         if (castResult.Match == null) return;
 
-        if (castResult.Score <= spellActivateThreshold) {
+        spellLookup.TryGetValue(castResult.Match.Name, out SpellTemplate spell);
+
+        if (castResult.Score <= spell.spellActivateThreshold) {
             //fail effect
             return;
         }
-
-        spellLookup.TryGetValue(castResult.Match.Name, out SpellTemplate spell);
 
         SpellCast?.Invoke(spell, castResult.Score);
     }

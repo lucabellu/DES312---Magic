@@ -15,6 +15,7 @@ MonoBehaviour:
   spellName: Heal
   description: heal the player, higher score grants more health
   spellType: 3
+  spellActivateThreshold: 0.85
   powerCurve:
     serializedVersion: 2
     m_Curve:

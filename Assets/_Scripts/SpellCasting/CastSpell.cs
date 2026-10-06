@@ -1,8 +1,16 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class CastSpell : MonoBehaviour
 {
+    public static CastSpell Instance { get; private set; }
+
+    private void Awake() {
+        if (Instance == null)
+            Instance = this;
+    }
+
     [SerializeField] private SpellCastRecognizer spellCastRecognizer;
     [SerializeField] private GameObject fireballProjectile;
     [SerializeField] private GameObject orbitPrefab;
@@ -11,6 +19,8 @@ public class CastSpell : MonoBehaviour
 
     public List<SpellType> activeScrolls;
 
+    public Action<SpellType, ScrollUI> OnScrollChange;
+
     private void OnEnable() {
         spellCastRecognizer.SpellCast += SpellCastRecognizer_SpellCast;
     }
@@ -18,6 +28,15 @@ public class CastSpell : MonoBehaviour
     private void OnDisable() {
         spellCastRecognizer.SpellCast -= SpellCastRecognizer_SpellCast;
     }
+
+    public void ChangeScroll(SpellType spellType, ScrollUI scrollUI) {
+        
+        if (scrollUI == ScrollUI.Add) activeScrolls.Add(spellType);
+        else if (scrollUI == ScrollUI.Remove) activeScrolls.Remove(spellType);
+
+        OnScrollChange?.Invoke(spellType, scrollUI); // communicate with UI
+    }
+
 
     private void SpellCastRecognizer_SpellCast(SpellTemplate spell, float score) {
 
@@ -36,6 +55,7 @@ public class CastSpell : MonoBehaviour
     private bool CanCastSpell(SpellTemplate spell) {
         if (activeScrolls.Contains(SpellType.Heal)) {
             activeScrolls.Remove(SpellType.Heal);
+            OnScrollChange?.Invoke(SpellType.Heal, ScrollUI.Remove);
             return true;
         }
 
@@ -100,4 +120,9 @@ public class CastSpell : MonoBehaviour
         RotatingOrb orb = orbitPrefab.GetComponent<RotatingOrb>();
         orb.power = power; 
     }
+}
+
+public enum ScrollUI {
+    Add,
+    Remove,
 }
