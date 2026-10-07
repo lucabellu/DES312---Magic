@@ -1765,11 +1765,36 @@ MonoBehaviour:
   enemyAttackDelay: 1
   enemyDamage: 5
   enemyHealth: 10
-  Enemies: []
+  enemies: []
+  maxEnemiesCount: 100
   enemySprites:
   - {fileID: 21300000, guid: 12c0d95a6fd45b54eac3416017e7cbf3, type: 3}
   - {fileID: 21300000, guid: 839c05eb82cc56b4792a54f9eae13ded, type: 3}
   - {fileID: 21300000, guid: b9b4c718699138d48a3f3cfdc88545e9, type: 3}
+  scalingCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0.0033333334
+      outSlope: 0.0033333334
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 600
+      value: 3
+      inSlope: 0.0033333334
+      outSlope: 0.0033333334
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &2069322184
 GameObject:
   m_ObjectHideFlags: 0

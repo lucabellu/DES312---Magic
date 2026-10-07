@@ -16,11 +16,17 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private float enemyDamage;
     [SerializeField] private float enemyHealth;
 
-    public List<Transform> Enemies;
+    public List<Transform> enemies;
+    [SerializeField] private int maxEnemiesCount;
 
     [SerializeField] private List<Sprite> enemySprites;
 
+    [SerializeField] private AnimationCurve scalingCurve = AnimationCurve.Linear(0, 0, 1, 1);
+
+
     private void Awake() {
+
+        timeBetweenEnemySpawns = 2f;
 
         if (Instance == null) {
             Instance = this;
@@ -32,7 +38,7 @@ public class EnemySpawner : MonoBehaviour
     private void Update() {
         enemySpawnTimer -= Time.deltaTime;
 
-        if (enemySpawnTimer < 0) {
+        if (enemySpawnTimer < 0 && enemies.Count <= maxEnemiesCount) {
             SpawnEnemy();
             enemySpawnTimer = timeBetweenEnemySpawns;
         }
@@ -44,13 +50,13 @@ public class EnemySpawner : MonoBehaviour
 
         GameObject enemyPrefab = Instantiate(this.enemyPrefab, spawnPosition, Quaternion.identity);
         Enemy enemy = enemyPrefab.GetComponent<Enemy>();
-        enemy.InitialiseStats(enemyMoveSpeed, enemyDamage, enemyAttackDelay, enemyHealth);
+        float scaling = scalingCurve.Evaluate(Time.time);
+        enemy.InitialiseStats(enemyMoveSpeed * scaling, enemyDamage * scaling, enemyAttackDelay, enemyHealth * scaling); //can add seperate scalars for different variables if needed
         enemy.SetSprite(SetEnemySprite());
 
-        Enemies.Add(enemy.transform);
+        enemies.Add(enemy.transform);
 
-
-        
+        timeBetweenEnemySpawns = Mathf.Max(0.1f, timeBetweenEnemySpawns -= scalingCurve.Evaluate(Time.time) * 0.1f);
     }
 
     private Sprite SetEnemySprite() {

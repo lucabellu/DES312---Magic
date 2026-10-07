@@ -245,9 +245,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RotatingOrb
   radius: 8
-  baseLifetime: 5
-  baseDamage: 5
-  baseSpeed: 2
+  baseLifetime: 7
+  baseDamage: 2
+  baseSpeed: 1
   power: 0
 --- !u!58 &6109741626388269146
 CircleCollider2D:

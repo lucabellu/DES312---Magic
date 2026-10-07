@@ -80,6 +80,7 @@ public class CastSpell : MonoBehaviour
         }
     }
 
+    //discussions.unity.com/t/clean-est-way-to-find-nearest-object-of-many-c/409917/4
     Transform GetClosestEnemy(List<Transform> enemies) {
         Transform bestTarget = null;
         float closestDistanceSqr = Mathf.Infinity;
@@ -98,12 +99,12 @@ public class CastSpell : MonoBehaviour
 
     private void Fireball(float power) {
 
-        if (EnemySpawner.Instance.Enemies.Count == 0) return;
+        if (EnemySpawner.Instance.enemies.Count == 0) return;
 
         GameObject fireballProjectile = Instantiate(this.fireballProjectile, transform.position, Quaternion.identity);
         Fireball fireball = fireballProjectile.GetComponent<Fireball>();
         fireball.power = power;
-        fireball.target = GetClosestEnemy(EnemySpawner.Instance.Enemies);
+        fireball.target = GetClosestEnemy(EnemySpawner.Instance.enemies);
     }
 
     private void Teleport() {

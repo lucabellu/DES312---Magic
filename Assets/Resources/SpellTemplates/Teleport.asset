@@ -15,6 +15,7 @@ MonoBehaviour:
   spellName: Teleport
   description: Teleport to the mouse position
   spellType: 2
+  spellActivateThreshold: 0.85
   powerCurve:
     serializedVersion: 2
     m_Curve:
