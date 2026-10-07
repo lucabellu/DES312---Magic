@@ -1,6 +1,9 @@
 using System.Collections.Generic;
-using UnityEditor;
 using UnityEngine;
+
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 
 public class TemplateCreator : MonoBehaviour {
@@ -27,7 +30,7 @@ public class TemplateCreator : MonoBehaviour {
     }
 
     public void SaveAsTemplate() {
-
+#if UNITY_EDITOR
         SpellTemplate template = ScriptableObject.CreateInstance<SpellTemplate>();
         template.spellName = spellNameToSave;
         template.points = new List<Vector2>(lastStroke);
@@ -35,6 +38,7 @@ public class TemplateCreator : MonoBehaviour {
         string path = $"Assets/Resources/SpellTemplates/{spellNameToSave}.asset";
         AssetDatabase.CreateAsset(template, path);
         AssetDatabase.SaveAssets();
+#endif
     }
 
     public void ClearStroke() {
