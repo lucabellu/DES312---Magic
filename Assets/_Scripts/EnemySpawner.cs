@@ -52,14 +52,14 @@ public class EnemySpawner : MonoBehaviour
         Enemy enemy = enemyPrefab.GetComponent<Enemy>();
         float scaling = scalingCurve.Evaluate(Time.time);
         enemy.InitialiseStats(enemyMoveSpeed * scaling, enemyDamage * scaling, enemyAttackDelay, enemyHealth * scaling); //can add seperate scalars for different variables if needed
-        enemy.SetSprite(SetEnemySprite());
+        enemy.SetSprite(GetRandomEnemySprite());
 
         enemies.Add(enemy.transform);
 
-        timeBetweenEnemySpawns = Mathf.Max(0.1f, timeBetweenEnemySpawns -= scalingCurve.Evaluate(Time.time) * 0.1f);
+        timeBetweenEnemySpawns = Mathf.Max(0.1f, timeBetweenEnemySpawns -= scalingCurve.Evaluate(Time.time) * 0.01f);
     }
 
-    private Sprite SetEnemySprite() {
+    private Sprite GetRandomEnemySprite() {
         int randomIndex = Random.Range(0, enemySprites.Count);
         return enemySprites[randomIndex];
     }

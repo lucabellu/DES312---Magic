@@ -1,29 +1,12 @@
 using UnityEngine;
 
-public class RotatingOrb : MonoBehaviour
+public class RotatingOrb : SpellBase
 {
     [SerializeField] private float radius;
     private float angle = 0f;
-    [SerializeField] private float baseLifetime;
-
-    [SerializeField] private float baseDamage;
-    [SerializeField] private float baseSpeed;
-    public float power;
-    private float poweredDamage;
-    private float poweredSpeed;
-    private float poweredLifetime;
-
-    private void Start() {
-
-        poweredDamage = baseDamage + power * 5;
-        poweredSpeed = baseSpeed + power * 5;
-        poweredLifetime = baseLifetime + power * 5;
-
-        Destroy(gameObject, poweredLifetime);
-    }
 
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
         Transform target = PlayerMovement.Instance.transform;
 
@@ -35,11 +18,5 @@ public class RotatingOrb : MonoBehaviour
 
         angle += poweredSpeed * Time.deltaTime;
 
-    }
-
-    private void OnTriggerEnter2D(Collider2D collision) {
-        if (collision.TryGetComponent<Enemy>(out Enemy enemy)) {
-            enemy.OnDamaged(poweredDamage);
-        }
     }
 }

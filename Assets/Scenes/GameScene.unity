@@ -1830,8 +1830,10 @@ MonoBehaviour:
   spellCastRecognizer: {fileID: 363745720}
   fireballProjectile: {fileID: 3681074501618435878, guid: e7e4e12ff49b9a34b8c42e8b898caf3b, type: 3}
   orbitPrefab: {fileID: 8733524706302914222, guid: e957c1303a911794284bb562499f904e, type: 3}
+  followPrefab: {fileID: 9068504651477653538, guid: 2e841cecd381ab8448fb18e1f61230d5, type: 3}
   camera: {fileID: 1154535551}
   activeScrolls: 
+  canSpawnFollowOrb: 1
 --- !u!4 &2069322186
 Transform:
   m_ObjectHideFlags: 0

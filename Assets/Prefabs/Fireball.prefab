@@ -156,8 +156,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Fireball
   baseDamage: 5
   baseSpeed: 3
-  target: {fileID: 0}
+  baseLifetime: 5
   power: 0
+  powerMultiplier: 5
+  target: {fileID: 0}
 --- !u!50 &4760207883580026615
 Rigidbody2D:
   serializedVersion: 5

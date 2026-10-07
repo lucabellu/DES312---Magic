@@ -14,12 +14,15 @@ public class CastSpell : MonoBehaviour
     [SerializeField] private SpellCastRecognizer spellCastRecognizer;
     [SerializeField] private GameObject fireballProjectile;
     [SerializeField] private GameObject orbitPrefab;
+    [SerializeField] private GameObject followPrefab;
 
     [SerializeField] private Camera camera;
 
     public List<SpellType> activeScrolls;
 
     public Action<SpellType, ScrollUI> OnScrollChange;
+
+    public bool canSpawnFollowOrb = true;
 
     private void OnEnable() {
         spellCastRecognizer.SpellCast += SpellCastRecognizer_SpellCast;
@@ -76,6 +79,9 @@ public class CastSpell : MonoBehaviour
             case SpellType.Orbit:
                 Orbit(power);
                 break;
+            case SpellType.Follow:
+                if (canSpawnFollowOrb) Follow(power);
+                break;
 
         }
     }
@@ -120,6 +126,15 @@ public class CastSpell : MonoBehaviour
         GameObject orbitPrefab = Instantiate(this.orbitPrefab);
         RotatingOrb orb = orbitPrefab.GetComponent<RotatingOrb>();
         orb.power = power; 
+    }
+
+    private void Follow(float power) {
+        GameObject followPrefab = Instantiate(this.followPrefab);
+        FollowOrb orb = followPrefab.GetComponent<FollowOrb>();
+        orb.power = power;
+        orb.camera = camera;
+
+        canSpawnFollowOrb = false;
     }
 }
 

@@ -1,0 +1,36 @@
+using UnityEngine;
+
+public abstract class SpellBase : MonoBehaviour
+{
+    [SerializeField] private float baseDamage;
+    [SerializeField] private float baseSpeed;
+    [SerializeField] private float baseLifetime;
+
+    [SerializeField] private bool destroyOnHit = true;
+
+    [SerializeField] private float powerMultiplier = 5f;
+
+    public float power;
+
+
+
+    protected float poweredDamage;
+    protected float poweredSpeed;
+    protected float poweredLifetime;
+
+    protected virtual void Start() {
+
+        poweredDamage = baseDamage + power * powerMultiplier;
+        poweredSpeed = baseSpeed + power * powerMultiplier;
+        poweredLifetime = baseLifetime + power * powerMultiplier;
+
+        Destroy(gameObject, poweredLifetime);
+    }
+
+    protected virtual void OnTriggerEnter2D(Collider2D collision) {
+        if (collision.TryGetComponent<Enemy>(out Enemy enemy)) {
+            enemy.OnDamaged(poweredDamage);
+            if (destroyOnHit) Destroy(gameObject);
+        }
+    }
+}

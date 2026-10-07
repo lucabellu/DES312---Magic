@@ -23,4 +23,5 @@ public enum SpellType {
     Teleport,
     Heal,
     Orbit,
+    Follow,
 }
