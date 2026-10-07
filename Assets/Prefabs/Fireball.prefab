@@ -157,8 +157,9 @@ MonoBehaviour:
   baseDamage: 5
   baseSpeed: 3
   baseLifetime: 5
-  power: 0
+  destroyOnHit: 1
   powerMultiplier: 5
+  power: 0
   target: {fileID: 0}
 --- !u!50 &4760207883580026615
 Rigidbody2D:

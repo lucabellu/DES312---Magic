@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -39,7 +40,10 @@ public class PlayerMovement : MonoBehaviour, IDamageable
 
     private void Update() {
         movement = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
-        playerSprite.flipX = movement.x < 0f;
+
+        if (Mathf.Abs(movement.x) > 0.01f) {
+            playerSprite.flipX = movement.x < 0f;
+        }
 
         if (hasIframes) {
             iframeTimer -= Time.deltaTime;
@@ -62,6 +66,7 @@ public class PlayerMovement : MonoBehaviour, IDamageable
         currentHealth -= damage;
         hasIframes = true;
         OnHealthChanged?.Invoke(GetHealthPercentage());
+        StartCoroutine(HitFlash());
 
         if (currentHealth <= 0) {
             //freeze time
@@ -77,5 +82,11 @@ public class PlayerMovement : MonoBehaviour, IDamageable
 
     private float GetHealthPercentage() {
         return currentHealth / maxHealth;
+    }
+
+    private IEnumerator HitFlash() {
+        playerSprite.color = Color.red;
+        yield return new WaitForSeconds(0.1f);
+        playerSprite.color = Color.white;
     }
 }

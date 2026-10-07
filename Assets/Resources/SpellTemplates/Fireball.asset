@@ -15,7 +15,7 @@ MonoBehaviour:
   spellName: Fireball
   description: 
   spellType: 1
-  spellActivateThreshold: 0.78
+  spellActivateThreshold: 0.7
   powerCurve:
     serializedVersion: 2
     m_Curve:

@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.PlayerLoop;
 
@@ -22,6 +23,10 @@ public class Enemy : MonoBehaviour, IDamageable
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
         canMove = true;
+    }
+
+    private void Start() {
+        spriteRenderer.color = Color.white;
     }
 
 
@@ -75,14 +80,21 @@ public class Enemy : MonoBehaviour, IDamageable
 
     public void OnDamaged(float damage) {
         health -= damage;
+        StartCoroutine(HitFlash());
+    }
+
+    public void SetSprite(Sprite sprite) {
+        spriteRenderer.sprite = sprite;
+    }
+
+    private IEnumerator HitFlash() {
+        spriteRenderer.color = Color.red;
+        yield return new WaitForSeconds(0.05f);
+        spriteRenderer.color = Color.white;
 
         if (health <= 0) {
             EnemySpawner.Instance.enemies.Remove(transform);
             Destroy(gameObject);
         }
-    }
-
-    public void SetSprite(Sprite sprite) {
-        spriteRenderer.sprite = sprite;
     }
 }
