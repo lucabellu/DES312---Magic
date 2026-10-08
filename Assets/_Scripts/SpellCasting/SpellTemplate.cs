@@ -24,4 +24,5 @@ public enum SpellType {
     Heal,
     Orbit,
     Follow,
+    Freeze,
 }

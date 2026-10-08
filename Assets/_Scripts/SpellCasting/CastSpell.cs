@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class CastSpell : MonoBehaviour
@@ -15,10 +16,12 @@ public class CastSpell : MonoBehaviour
     [SerializeField] private GameObject fireballProjectile;
     [SerializeField] private GameObject orbitPrefab;
     [SerializeField] private GameObject followPrefab;
+    [SerializeField] private float freezeDuration;
 
     [SerializeField] private Camera camera;
 
     public List<SpellType> activeScrolls;
+    public int maxScrollCount = 4;
 
     public Action<SpellType, ScrollUI> OnScrollChange;
 
@@ -43,8 +46,8 @@ public class CastSpell : MonoBehaviour
 
     private void SpellCastRecognizer_SpellCast(SpellTemplate spell, float score) {
 
-        if (spell.spellType == SpellType.Heal) { // for 1 use consumable scroll spells
-            if (!CanCastSpell(spell)) {
+        if (spell.spellType == SpellType.Heal || spell.spellType == SpellType.Freeze) { // for 1 use consumable scroll spells
+            if (!CanCastScrollSpell(spell)) {
                 print($"Tried to cast {spell.spellType} without a scroll for it");
                 return;
             }
@@ -55,10 +58,10 @@ public class CastSpell : MonoBehaviour
         ActivateSpell(spell.spellType, power);
     }
 
-    private bool CanCastSpell(SpellTemplate spell) {
-        if (activeScrolls.Contains(SpellType.Heal)) {
-            activeScrolls.Remove(SpellType.Heal);
-            OnScrollChange?.Invoke(SpellType.Heal, ScrollUI.Remove);
+    private bool CanCastScrollSpell(SpellTemplate spell) {
+        if (activeScrolls.Contains(spell.spellType)) {
+            activeScrolls.Remove(spell.spellType);
+            OnScrollChange?.Invoke(spell.spellType, ScrollUI.Remove);
             return true;
         }
 
@@ -81,6 +84,9 @@ public class CastSpell : MonoBehaviour
                 break;
             case SpellType.Follow:
                 if (canSpawnFollowOrb) Follow(power);
+                break;
+            case SpellType.Freeze:
+                Freeze(power);
                 break;
 
         }
@@ -135,6 +141,12 @@ public class CastSpell : MonoBehaviour
         orb.camera = camera;
 
         canSpawnFollowOrb = false;
+    }
+
+    private void Freeze(float power) {
+        foreach (Transform enemy in EnemySpawner.Instance.enemies) {
+            enemy.GetComponent<Enemy>().FreezeEnemy(freezeDuration + power * 2);
+        }
     }
 }
 

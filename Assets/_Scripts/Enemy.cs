@@ -1,4 +1,5 @@
 using System.Collections;
+using UnityEditor.U2D.Sprites;
 using UnityEngine;
 using UnityEngine.PlayerLoop;
 
@@ -11,6 +12,9 @@ public class Enemy : MonoBehaviour, IDamageable
 
     private bool canMove;
     private Rigidbody2D rb;
+
+    private bool isFrozen = false;
+
 
     [SerializeField] private float stopDistance;
 
@@ -41,12 +45,12 @@ public class Enemy : MonoBehaviour, IDamageable
 
         Vector2 playerPosition = PlayerMovement.Instance.transform.position;
 
-        if (Vector2.Distance(transform.position, playerPosition) >= stopDistance) {
-            //canMove = true;
+        if (Vector2.Distance(transform.position, playerPosition) >= stopDistance && !isFrozen) {
+            canMove = true;
             
         } else {
-            //canMove = false;
-            Attack();
+            canMove = false;
+            if (!isFrozen) Attack();
         }
     }
 
@@ -88,13 +92,31 @@ public class Enemy : MonoBehaviour, IDamageable
     }
 
     private IEnumerator HitFlash() {
+        Color previousColour = spriteRenderer.color; //works with freeze colour change
         spriteRenderer.color = Color.red;
         yield return new WaitForSeconds(0.05f);
-        spriteRenderer.color = Color.white;
+        spriteRenderer.color = previousColour;
 
         if (health <= 0) {
             EnemySpawner.Instance.enemies.Remove(transform);
             Destroy(gameObject);
         }
     }
+
+    public void FreezeEnemy(float duration) {
+        canMove = false;
+        isFrozen = true;
+        spriteRenderer.color = Color.blue;
+        StartCoroutine(UnfreezeEnemy(duration));
+    }
+
+    private IEnumerator UnfreezeEnemy(float duration) {
+
+        yield return new WaitForSeconds(duration);
+        canMove = true;
+        isFrozen = false;
+        spriteRenderer.color = Color.white;
+
+    }
+
 }
