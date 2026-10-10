@@ -22,6 +22,7 @@ public class CastSpell : MonoBehaviour
 
     public List<SpellType> activeScrolls;
     public int maxScrollCount = 4;
+    public List<Sprite> scrollSprites;
 
     public Action<SpellType, ScrollUI> OnScrollChange;
 

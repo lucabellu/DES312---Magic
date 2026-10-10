@@ -1,7 +1,6 @@
+using System;
 using System.Collections;
-using UnityEditor.U2D.Sprites;
 using UnityEngine;
-using UnityEngine.PlayerLoop;
 
 public class Enemy : MonoBehaviour, IDamageable
 {
@@ -15,6 +14,8 @@ public class Enemy : MonoBehaviour, IDamageable
 
     private bool isFrozen = false;
 
+    [SerializeField] private float scrollDropChance;
+    [SerializeField] private GameObject scrollPrefab;
 
     [SerializeField] private float stopDistance;
 
@@ -99,6 +100,7 @@ public class Enemy : MonoBehaviour, IDamageable
 
         if (health <= 0) {
             EnemySpawner.Instance.enemies.Remove(transform);
+            TrySpawnScroll();
             Destroy(gameObject);
         }
     }
@@ -117,6 +119,12 @@ public class Enemy : MonoBehaviour, IDamageable
         isFrozen = false;
         spriteRenderer.color = Color.white;
 
+    }
+
+    private void TrySpawnScroll() {
+        if (UnityEngine.Random.value <= scrollDropChance) {
+            Instantiate(scrollPrefab, transform.position, Quaternion.identity);
+        }
     }
 
 }
