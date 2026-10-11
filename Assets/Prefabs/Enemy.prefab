@@ -94,7 +94,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 343aa61d82d2905429c0d811abb2c6de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  scrollDropChance: 0.05
+  scrollDropChance: 0.1
   scrollPrefab: {fileID: 8797338487732194096, guid: c84ba341de05b4742ad6f2b8c8c8b242, type: 3}
   stopDistance: 2
 --- !u!50 &-5142979433227178282
