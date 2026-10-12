@@ -96,6 +96,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   scrollDropChance: 0.1
   scrollPrefab: {fileID: 8797338487732194096, guid: c84ba341de05b4742ad6f2b8c8c8b242, type: 3}
+  bigEnemyHealthMulti: 1
   stopDistance: 2
 --- !u!50 &-5142979433227178282
 Rigidbody2D:

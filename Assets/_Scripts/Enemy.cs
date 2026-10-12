@@ -16,6 +16,7 @@ public class Enemy : MonoBehaviour, IDamageable
 
     [SerializeField] private float scrollDropChance;
     [SerializeField] private GameObject scrollPrefab;
+    [SerializeField] private float bigEnemyHealthMulti = 1f;
 
     [SerializeField] private float stopDistance;
 
@@ -39,7 +40,7 @@ public class Enemy : MonoBehaviour, IDamageable
         this.moveSpeed = moveSpeed;
         this.damage = damage;
         this.attackDelay = attackDelay;
-        this.health = health;
+        this.health = bigEnemyHealthMulti * health;
     }
 
     private void Update() {
@@ -93,10 +94,13 @@ public class Enemy : MonoBehaviour, IDamageable
     }
 
     private IEnumerator HitFlash() {
-        Color previousColour = spriteRenderer.color; //works with freeze colour change
-        spriteRenderer.color = Color.red;
-        yield return new WaitForSeconds(0.05f);
-        spriteRenderer.color = previousColour;
+
+        if (spriteRenderer.color != Color.red) {
+            Color previousColour = spriteRenderer.color; //works with freeze colour change
+            spriteRenderer.color = Color.red;
+            yield return new WaitForSeconds(0.05f);
+            spriteRenderer.color = previousColour;
+        }
 
         if (health <= 0) {
             EnemySpawner.Instance.enemies.Remove(transform);

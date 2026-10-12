@@ -2415,11 +2415,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   timeBetweenEnemySpawns: 2
+  timeBetweenEnemySpawnsScaling: 0.01
   spawnRadius: 40
   enemyPrefab: {fileID: 1386705717811658501, guid: 01246729af500854e9bd47ba995cbc5d, type: 3}
+  bigEnemyPrefab: {fileID: 1386705717811658501, guid: 470da413a57817e47b0c9af58aaac2f0, type: 3}
+  bigEnemySpawnChance: 0.1
   enemyMoveSpeed: 3
   enemyAttackDelay: 1
-  enemyDamage: 5
+  enemyDamage: 7
   enemyHealth: 10
   enemies: []
   maxEnemiesCount: 100

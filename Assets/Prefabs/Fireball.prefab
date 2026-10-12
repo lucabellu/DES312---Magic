@@ -155,7 +155,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fireball
   baseDamage: 5
-  baseSpeed: 3
+  baseSpeed: 5
   baseLifetime: 5
   destroyOnHit: 1
   powerMultiplier: 5

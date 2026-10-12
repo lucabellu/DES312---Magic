@@ -7,10 +7,15 @@ public class EnemySpawner : MonoBehaviour
     public static EnemySpawner Instance { get; private set; }
 
     [SerializeField] private float timeBetweenEnemySpawns;
+    [SerializeField] private float timeBetweenEnemySpawnsScaling;
     private float enemySpawnTimer;
     [SerializeField] private float spawnRadius;
 
     [SerializeField] private GameObject enemyPrefab;
+    [SerializeField] private GameObject bigEnemyPrefab;
+    [SerializeField] private float bigEnemySpawnChance;
+
+
     [SerializeField] private float enemyMoveSpeed;
     [SerializeField] private float enemyAttackDelay;
     [SerializeField] private float enemyDamage;
@@ -48,7 +53,7 @@ public class EnemySpawner : MonoBehaviour
         Vector2 playerPosition = PlayerMovement.Instance.transform.position;
         Vector2 spawnPosition = playerPosition + Random.onUnitCircle * spawnRadius;
 
-        GameObject enemyPrefab = Instantiate(this.enemyPrefab, spawnPosition, Quaternion.identity);
+        GameObject enemyPrefab = Random.value >= bigEnemySpawnChance ? Instantiate(this.enemyPrefab, spawnPosition, Quaternion.identity) : Instantiate(this.bigEnemyPrefab, spawnPosition, Quaternion.identity);
         Enemy enemy = enemyPrefab.GetComponent<Enemy>();
         float scaling = scalingCurve.Evaluate(Time.time);
         enemy.InitialiseStats(enemyMoveSpeed * scaling, enemyDamage * scaling, enemyAttackDelay, enemyHealth * scaling); //can add seperate scalars for different variables if needed
@@ -56,7 +61,7 @@ public class EnemySpawner : MonoBehaviour
 
         enemies.Add(enemy.transform);
 
-        timeBetweenEnemySpawns = Mathf.Max(0.1f, timeBetweenEnemySpawns -= scalingCurve.Evaluate(Time.time) * 0.01f);
+        timeBetweenEnemySpawns = Mathf.Max(0.1f, timeBetweenEnemySpawns -= scalingCurve.Evaluate(Time.time) * timeBetweenEnemySpawnsScaling);
     }
 
     private Sprite GetRandomEnemySprite() {
