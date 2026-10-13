@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -10,12 +11,15 @@ public class CastSpell : MonoBehaviour
     private void Awake() {
         if (Instance == null)
             Instance = this;
+
+        magicCircle.SetActive(false);
     }
 
     [SerializeField] private SpellCastRecognizer spellCastRecognizer;
     [SerializeField] private GameObject fireballProjectile;
     [SerializeField] private GameObject orbitPrefab;
     [SerializeField] private GameObject followPrefab;
+    [SerializeField] private GameObject magicCircle;
     [SerializeField] private float freezeDuration;
 
     [SerializeField] private Camera camera;
@@ -70,6 +74,9 @@ public class CastSpell : MonoBehaviour
     }
 
     private void ActivateSpell(SpellType spellType, float power) {
+
+        StartCoroutine(ShowMagicCircle());
+
         switch (spellType) {
             case SpellType.Fireball:
                 Fireball(power);
@@ -150,6 +157,12 @@ public class CastSpell : MonoBehaviour
         foreach (Transform enemy in EnemySpawner.Instance.enemies) {
             enemy.GetComponent<Enemy>().FreezeEnemy(freezeDuration + power * 2);
         }
+    }
+
+    private IEnumerator ShowMagicCircle() {
+        magicCircle.SetActive(true);
+        yield return new WaitForSeconds(.5f);
+        magicCircle.SetActive(false);
     }
 }
 
