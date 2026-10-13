@@ -28,6 +28,8 @@ public class EnemySpawner : MonoBehaviour
 
     [SerializeField] private AnimationCurve scalingCurve = AnimationCurve.Linear(0, 0, 1, 1);
 
+    [SerializeField] private bool isInMenu = false;   
+
 
     private void Awake() {
 
@@ -41,6 +43,9 @@ public class EnemySpawner : MonoBehaviour
     }
 
     private void Update() {
+
+        if (isInMenu) return;
+
         enemySpawnTimer -= Time.deltaTime;
 
         if (enemySpawnTimer < 0 && enemies.Count <= maxEnemiesCount) {

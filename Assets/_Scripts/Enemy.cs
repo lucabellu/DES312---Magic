@@ -24,6 +24,8 @@ public class Enemy : MonoBehaviour, IDamageable
 
     private SpriteRenderer spriteRenderer;
 
+    [SerializeField] private bool isMenuEnemy = false;
+
     private void Awake() {
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
@@ -33,6 +35,8 @@ public class Enemy : MonoBehaviour, IDamageable
 
     private void Start() {
         spriteRenderer.color = Color.white;
+
+        if (isMenuEnemy) health = bigEnemyHealthMulti;
     }
 
 
@@ -52,7 +56,7 @@ public class Enemy : MonoBehaviour, IDamageable
             
         } else {
             canMove = false;
-            if (!isFrozen) Attack();
+            if (!isFrozen && !isMenuEnemy) Attack();
         }
     }
 
