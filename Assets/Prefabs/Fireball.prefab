@@ -157,7 +157,7 @@ MonoBehaviour:
   baseDamage: 5
   baseSpeed: 5
   baseLifetime: 5
-  destroyOnHit: 1
+  destroyOnHit: 0
   powerMultiplier: 5
   power: 0
   target: {fileID: 0}

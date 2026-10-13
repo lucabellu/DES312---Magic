@@ -14,7 +14,7 @@ public class Enemy : MonoBehaviour, IDamageable
 
     private bool isFrozen = false;
 
-    [SerializeField] private float scrollDropChance;
+    private float scrollDropChance;
     [SerializeField] private GameObject scrollPrefab;
     [SerializeField] private float bigEnemyHealthMulti = 1f;
 
@@ -40,11 +40,12 @@ public class Enemy : MonoBehaviour, IDamageable
     }
 
 
-    public void InitialiseStats(float moveSpeed, float damage, float attackDelay, float health) {
+    public void InitialiseStats(float moveSpeed, float damage, float attackDelay, float health, float scrollDropChance) {
         this.moveSpeed = moveSpeed;
         this.damage = damage;
         this.attackDelay = attackDelay;
         this.health = bigEnemyHealthMulti * health;
+        this.scrollDropChance = scrollDropChance;
     }
 
     private void Update() {

@@ -2424,6 +2424,7 @@ MonoBehaviour:
   enemyAttackDelay: 1
   enemyDamage: 7
   enemyHealth: 10
+  scrollDropChance: 0.2
   enemies: []
   maxEnemiesCount: 100
   enemySprites:
@@ -2436,17 +2437,17 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 1
-      inSlope: 0.0033333334
-      outSlope: 0.0033333334
+      inSlope: 0.006666667
+      outSlope: 0.006666667
       tangentMode: 34
       weightedMode: 0
       inWeight: 0
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 600
-      value: 3
-      inSlope: 0.0033333334
-      outSlope: 0.0033333334
+      value: 5
+      inSlope: 0.006666667
+      outSlope: 0.006666667
       tangentMode: 34
       weightedMode: 0
       inWeight: 0.33333334
@@ -2454,6 +2455,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  isInMenu: 0
 --- !u!1 &2069322184
 GameObject:
   m_ObjectHideFlags: 0
@@ -2490,7 +2492,7 @@ MonoBehaviour:
   fireballProjectile: {fileID: 3681074501618435878, guid: e7e4e12ff49b9a34b8c42e8b898caf3b, type: 3}
   orbitPrefab: {fileID: 8733524706302914222, guid: e957c1303a911794284bb562499f904e, type: 3}
   followPrefab: {fileID: 9068504651477653538, guid: 2e841cecd381ab8448fb18e1f61230d5, type: 3}
-  freezeDuration: 5
+  freezeDuration: 6
   camera: {fileID: 1154535551}
   activeScrolls: 
   maxScrollCount: 4

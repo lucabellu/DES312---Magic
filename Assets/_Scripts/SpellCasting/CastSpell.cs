@@ -123,6 +123,7 @@ public class CastSpell : MonoBehaviour
     private void Teleport() {
         transform.position = camera.ScreenToWorldPoint(Input.mousePosition);
         transform.position = new Vector3(transform.position.x, transform.position.y, 0);
+        // add knockback effect
     }
 
     private void Heal(float power) {
@@ -133,6 +134,7 @@ public class CastSpell : MonoBehaviour
         GameObject orbitPrefab = Instantiate(this.orbitPrefab);
         RotatingOrb orb = orbitPrefab.GetComponent<RotatingOrb>();
         orb.power = power; 
+        //add knockback effect
     }
 
     private void Follow(float power) {
