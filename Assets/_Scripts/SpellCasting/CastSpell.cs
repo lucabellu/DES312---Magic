@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 public class CastSpell : MonoBehaviour
@@ -13,6 +12,10 @@ public class CastSpell : MonoBehaviour
             Instance = this;
 
         magicCircle.SetActive(false);
+
+        foreach (SpellType spell in Enum.GetValues(typeof(SpellType))) {
+            spellUsageCount[spell] = 0;
+        }
     }
 
     [SerializeField] private SpellCastRecognizer spellCastRecognizer;
@@ -31,6 +34,9 @@ public class CastSpell : MonoBehaviour
     public Action<SpellType, ScrollUI> OnScrollChange;
 
     public bool canSpawnFollowOrb = true;
+
+    private Dictionary<SpellType, int> spellUsageCount = new Dictionary<SpellType, int>();
+
 
     private void OnEnable() {
         spellCastRecognizer.SpellCast += SpellCastRecognizer_SpellCast;
@@ -98,6 +104,8 @@ public class CastSpell : MonoBehaviour
                 break;
 
         }
+
+        spellUsageCount[spellType]++;
     }
 
     //discussions.unity.com/t/clean-est-way-to-find-nearest-object-of-many-c/409917/4

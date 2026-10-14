@@ -8,6 +8,9 @@ public class SpellTemplate : ScriptableObject {
     public SpellType spellType;
     public float spellActivateThreshold;
 
+    public int upgrade1castAmount;
+    public int upgrade2castAmount;
+
     [SerializeField] private AnimationCurve powerCurve = AnimationCurve.Linear(0, 0, 1, 1);
 
     public float EvaluatePower(float score) {
@@ -18,11 +21,16 @@ public class SpellTemplate : ScriptableObject {
 }
 
 public enum SpellType {
-    None,
     Fireball,
     Teleport,
-    Heal,
     Orbit,
     Follow,
     Freeze,
+    Heal,
+}
+
+public enum SpellUpgrade {
+    Base,
+    Upgrade1,
+    Upgrade2,
 }
