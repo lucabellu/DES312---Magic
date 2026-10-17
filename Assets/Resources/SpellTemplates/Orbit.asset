@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpellTemplate
   spellName: Orbit
   description: 
-  spellType: 4
+  spellType: 2
   spellActivateThreshold: 0.81
+  upgrade1castAmount: 0
+  upgrade2castAmount: 0
   powerCurve:
     serializedVersion: 2
     m_Curve:

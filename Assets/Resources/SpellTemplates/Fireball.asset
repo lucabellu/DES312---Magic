@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpellTemplate
   spellName: Fireball
   description: 
-  spellType: 1
+  spellType: 0
   spellActivateThreshold: 0.7
+  upgrade1castAmount: 0
+  upgrade2castAmount: 0
   powerCurve:
     serializedVersion: 2
     m_Curve:

@@ -6,7 +6,7 @@ public abstract class SpellBase : MonoBehaviour
     [SerializeField] private float baseSpeed;
     [SerializeField] private float baseLifetime;
 
-    [SerializeField] private bool destroyOnHit = true;
+    public bool destroyOnHit = true;
 
     [SerializeField] private float powerMultiplier = 5f;
 

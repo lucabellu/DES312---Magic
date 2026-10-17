@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpellTemplate
   spellName: Freeze
   description: 
-  spellType: 6
+  spellType: 4
   spellActivateThreshold: 0
+  upgrade1castAmount: 0
+  upgrade2castAmount: 0
   powerCurve:
     serializedVersion: 2
     m_Curve:

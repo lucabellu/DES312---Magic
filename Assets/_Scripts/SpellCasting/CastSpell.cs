@@ -7,17 +7,6 @@ public class CastSpell : MonoBehaviour
 {
     public static CastSpell Instance { get; private set; }
 
-    private void Awake() {
-        if (Instance == null)
-            Instance = this;
-
-        magicCircle.SetActive(false);
-
-        foreach (SpellType spell in Enum.GetValues(typeof(SpellType))) {
-            spellUsageCount[spell] = 0;
-        }
-    }
-
     [SerializeField] private SpellCastRecognizer spellCastRecognizer;
     [SerializeField] private GameObject fireballProjectile;
     [SerializeField] private GameObject orbitPrefab;
@@ -36,6 +25,30 @@ public class CastSpell : MonoBehaviour
     public bool canSpawnFollowOrb = true;
 
     private Dictionary<SpellType, int> spellUsageCount = new Dictionary<SpellType, int>();
+    [SerializeField] private List<SpellThreshold> spellThresholdEntries;
+    private Dictionary<SpellType, Vector2> spellUpgradeThresholds;
+
+    [Serializable]
+    public struct SpellThreshold {
+        public SpellType spellType;
+        public Vector2 thresholds;
+    }
+
+    private void Awake() {
+        if (Instance == null)
+            Instance = this;
+
+        magicCircle.SetActive(false);
+
+        foreach (SpellType spell in Enum.GetValues(typeof(SpellType))) {
+            spellUsageCount[spell] = 0;
+        }
+
+        spellUpgradeThresholds = new Dictionary<SpellType, Vector2>();
+        foreach (var entry in spellThresholdEntries) {
+            spellUpgradeThresholds[entry.spellType] = entry.thresholds;
+        }
+    }
 
 
     private void OnEnable() {
@@ -85,7 +98,7 @@ public class CastSpell : MonoBehaviour
 
         switch (spellType) {
             case SpellType.Fireball:
-                Fireball(power);
+                CastFireball(power);
                 break;
             case SpellType.Teleport:
                 Teleport();
@@ -108,31 +121,31 @@ public class CastSpell : MonoBehaviour
         spellUsageCount[spellType]++;
     }
 
-    //discussions.unity.com/t/clean-est-way-to-find-nearest-object-of-many-c/409917/4
-    Transform GetClosestEnemy(List<Transform> enemies) {
-        Transform bestTarget = null;
-        float closestDistanceSqr = Mathf.Infinity;
-        Vector3 currentPosition = transform.position;
-        foreach (Transform potentialTarget in enemies) {
-            Vector3 directionToTarget = potentialTarget.transform.position - currentPosition;
-            float dSqrToTarget = directionToTarget.sqrMagnitude;
-            if (dSqrToTarget < closestDistanceSqr) {
-                closestDistanceSqr = dSqrToTarget;
-                bestTarget = potentialTarget.transform;
-            }
-        }
-
-        return bestTarget;
-    }
-
-    private void Fireball(float power) {
+    private void CastFireball(float power) {
 
         if (EnemySpawner.Instance.enemies.Count == 0) return;
 
+        SpellUpgrade tier = GetUpgradeType(SpellType.Fireball);
+
+        Transform closestEnemy = GetClosestEnemy(EnemySpawner.Instance.enemies);
+
+        if (tier == SpellUpgrade.Base) {
+            SpawnFireball(power, GetClosestEnemy(EnemySpawner.Instance.enemies), true);
+        } else {
+
+            Transform randomEnemy = EnemySpawner.Instance.enemies[UnityEngine.Random.Range(0, EnemySpawner.Instance.enemies.Count)];
+
+            SpawnFireball(power, GetClosestEnemy(EnemySpawner.Instance.enemies), tier == SpellUpgrade.Upgrade1);
+            SpawnFireball(power, randomEnemy, tier == SpellUpgrade.Upgrade1);
+        }
+    }
+
+    private void SpawnFireball(float power, Transform target, bool destroyOnHit) {
         GameObject fireballProjectile = Instantiate(this.fireballProjectile, transform.position, Quaternion.identity);
         Fireball fireball = fireballProjectile.GetComponent<Fireball>();
         fireball.power = power;
-        fireball.target = GetClosestEnemy(EnemySpawner.Instance.enemies);
+        fireball.target = target;
+        fireball.destroyOnHit = destroyOnHit;
     }
 
     private void Teleport() {
@@ -165,6 +178,32 @@ public class CastSpell : MonoBehaviour
         foreach (Transform enemy in EnemySpawner.Instance.enemies) {
             enemy.GetComponent<Enemy>().FreezeEnemy(freezeDuration + power * 2);
         }
+    }
+
+    //discussions.unity.com/t/clean-est-way-to-find-nearest-object-of-many-c/409917/4
+    Transform GetClosestEnemy(List<Transform> enemies) {
+        Transform bestTarget = null;
+        float closestDistanceSqr = Mathf.Infinity;
+        Vector3 currentPosition = transform.position;
+        foreach (Transform potentialTarget in enemies) {
+            Vector3 directionToTarget = potentialTarget.transform.position - currentPosition;
+            float dSqrToTarget = directionToTarget.sqrMagnitude;
+            if (dSqrToTarget < closestDistanceSqr) {
+                closestDistanceSqr = dSqrToTarget;
+                bestTarget = potentialTarget.transform;
+            }
+        }
+
+        return bestTarget;
+    }
+
+    private SpellUpgrade GetUpgradeType(SpellType spell) {
+        int spellUsage = spellUsageCount[spell];
+        Vector2 thresholds = spellUpgradeThresholds[spell];
+
+        if (spellUsage < thresholds.x) return SpellUpgrade.Base;
+        if (spellUsage < thresholds.y) return SpellUpgrade.Upgrade1;
+        return SpellUpgrade.Upgrade2;
     }
 
     private IEnumerator ShowMagicCircle() {

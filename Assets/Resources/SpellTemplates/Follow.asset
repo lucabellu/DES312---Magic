@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpellTemplate
   spellName: Follow
   description: 'Creates a damaging orb that follows the cursor '
-  spellType: 5
+  spellType: 3
   spellActivateThreshold: 0.75
+  upgrade1castAmount: 0
+  upgrade2castAmount: 0
   powerCurve:
     serializedVersion: 2
     m_Curve:
