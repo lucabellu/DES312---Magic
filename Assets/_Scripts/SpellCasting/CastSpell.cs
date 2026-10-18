@@ -35,7 +35,7 @@ public class CastSpell : MonoBehaviour
         public Vector2 thresholds;
     }
 
-    public Action<SpellUpgrade> OnSpellUpgraded;
+    public Action<SpellUpgrade, SpellType> OnSpellUpgraded;
 
 
     private void Awake() {
@@ -45,7 +45,7 @@ public class CastSpell : MonoBehaviour
         magicCircle.SetActive(false);
 
         foreach (SpellType spell in Enum.GetValues(typeof(SpellType))) {
-            spellUsageCount[spell] = 1;
+            spellUsageCount[spell] = 0;
         }
 
         spellUpgradeThresholds = new Dictionary<SpellType, Vector2>();
@@ -237,11 +237,11 @@ public class CastSpell : MonoBehaviour
         Vector2 thresholds = spellUpgradeThresholds[spellType];
 
         if (spellUsage == thresholds.x) {
-            OnSpellUpgraded?.Invoke(SpellUpgrade.Upgrade1);
+            OnSpellUpgraded?.Invoke(SpellUpgrade.Upgrade1, spellType);
         }
 
         if (spellUsage == thresholds.y) {
-            OnSpellUpgraded?.Invoke(SpellUpgrade.Upgrade2);
+            OnSpellUpgraded?.Invoke(SpellUpgrade.Upgrade2, spellType);
         }
     }
 
