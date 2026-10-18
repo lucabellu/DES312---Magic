@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class CastSpell : MonoBehaviour
@@ -34,6 +35,9 @@ public class CastSpell : MonoBehaviour
         public Vector2 thresholds;
     }
 
+    public Action<SpellUpgrade> OnSpellUpgraded;
+
+
     private void Awake() {
         if (Instance == null)
             Instance = this;
@@ -41,7 +45,7 @@ public class CastSpell : MonoBehaviour
         magicCircle.SetActive(false);
 
         foreach (SpellType spell in Enum.GetValues(typeof(SpellType))) {
-            spellUsageCount[spell] = 0;
+            spellUsageCount[spell] = 1;
         }
 
         spellUpgradeThresholds = new Dictionary<SpellType, Vector2>();
@@ -101,7 +105,7 @@ public class CastSpell : MonoBehaviour
                 CastFireball(power);
                 break;
             case SpellType.Teleport:
-                Teleport();
+                Teleport(power);
                 break;
             case SpellType.Heal:
                 Heal(power);
@@ -119,6 +123,8 @@ public class CastSpell : MonoBehaviour
         }
 
         spellUsageCount[spellType]++;
+
+        CheckSpellUpgrade(spellType);
     }
 
     private void CastFireball(float power) {
@@ -148,10 +154,30 @@ public class CastSpell : MonoBehaviour
         fireball.destroyOnHit = destroyOnHit;
     }
 
-    private void Teleport() {
+    private void Teleport(float power) {
+
+        SpellUpgrade tier = GetUpgradeType(SpellType.Teleport);
+
         transform.position = camera.ScreenToWorldPoint(Input.mousePosition);
         transform.position = new Vector3(transform.position.x, transform.position.y, 0);
-        // add knockback effect
+
+        if (tier != SpellUpgrade.Base) {
+            AreaAffect(transform.position, power, 10, tier == SpellUpgrade.Upgrade2);
+        }
+    }
+
+    private void AreaAffect(Vector3 position, float power, float radius, bool freeze) {
+        float damage = 10f;
+        float freezeDuration = 10f;
+        Collider2D[] enemyColiders = Physics2D.OverlapCircleAll(position, radius);
+        foreach (Collider2D colider in enemyColiders) {
+            if (colider.TryGetComponent<Enemy>(out Enemy enemy)) {
+                if (freeze) {
+                    enemy.ApplyKnockBack(transform.position, damage);
+                    enemy.FreezeEnemy(freezeDuration);
+                } else enemy.OnDamaged(damage);
+            }
+        }
     }
 
     private void Heal(float power) {
@@ -204,6 +230,19 @@ public class CastSpell : MonoBehaviour
         if (spellUsage < thresholds.x) return SpellUpgrade.Base;
         if (spellUsage < thresholds.y) return SpellUpgrade.Upgrade1;
         return SpellUpgrade.Upgrade2;
+    }
+
+    private void CheckSpellUpgrade(SpellType spellType) {
+        int spellUsage = spellUsageCount[spellType];
+        Vector2 thresholds = spellUpgradeThresholds[spellType];
+
+        if (spellUsage == thresholds.x) {
+            OnSpellUpgraded?.Invoke(SpellUpgrade.Upgrade1);
+        }
+
+        if (spellUsage == thresholds.y) {
+            OnSpellUpgraded?.Invoke(SpellUpgrade.Upgrade2);
+        }
     }
 
     private IEnumerator ShowMagicCircle() {

@@ -130,6 +130,11 @@ public class Enemy : MonoBehaviour, IDamageable
 
     }
 
+    public void ApplyKnockBack(Vector3 source, float force) {
+        Vector2 direction = (source - transform.position).normalized;
+        rb.AddForce(direction * force, ForceMode2D.Impulse);
+    }
+
     private void TrySpawnScroll() {
         if (UnityEngine.Random.value <= scrollDropChance) {
             Instantiate(scrollPrefab, transform.position, Quaternion.identity);
