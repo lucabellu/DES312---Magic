@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
@@ -36,6 +37,7 @@ public class CastSpell : MonoBehaviour
     }
 
     public Action<SpellUpgrade, SpellType> OnSpellUpgraded;
+    public Action<float, SpellType> OnSpellUsed;
 
 
     private void Awake() {
@@ -100,6 +102,11 @@ public class CastSpell : MonoBehaviour
 
         StartCoroutine(ShowMagicCircle());
 
+
+        spellUsageCount[spellType]++;
+
+        CheckSpellUpgrade(spellType);
+
         switch (spellType) {
             case SpellType.Fireball:
                 CastFireball(power);
@@ -122,9 +129,6 @@ public class CastSpell : MonoBehaviour
 
         }
 
-        spellUsageCount[spellType]++;
-
-        CheckSpellUpgrade(spellType);
     }
 
     private void CastFireball(float power) {
@@ -246,8 +250,22 @@ public class CastSpell : MonoBehaviour
         int spellUsage = spellUsageCount[spell];
         Vector2 thresholds = spellUpgradeThresholds[spell];
 
-        if (spellUsage < thresholds.x) return SpellUpgrade.Base;
-        if (spellUsage < thresholds.y) return SpellUpgrade.Upgrade1;
+        if (spellUsage < thresholds.x) {
+
+            float progress = spellUsage / thresholds.x;
+            OnSpellUsed?.Invoke(progress, spell);
+
+            return SpellUpgrade.Base;
+        }
+
+        if (spellUsage < thresholds.y) {
+
+            float progress = (spellUsage - thresholds.x) / (thresholds.y - thresholds.x);
+            OnSpellUsed?.Invoke(progress, spell);
+
+            return SpellUpgrade.Upgrade1;
+        }
+
         return SpellUpgrade.Upgrade2;
     }
 
@@ -261,6 +279,7 @@ public class CastSpell : MonoBehaviour
 
         if (spellUsage == thresholds.y) {
             OnSpellUpgraded?.Invoke(SpellUpgrade.Upgrade2, spellType);
+            OnSpellUsed?.Invoke(1f, spellType); //set to full on max upgrade
         }
     }
 
