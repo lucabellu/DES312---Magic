@@ -7,6 +7,7 @@ public abstract class SpellBase : MonoBehaviour
     [SerializeField] private float baseLifetime;
 
     public bool destroyOnHit = true;
+    public bool knockbackEnemy = false;
 
     [SerializeField] private float powerMultiplier = 5f;
 
@@ -30,6 +31,7 @@ public abstract class SpellBase : MonoBehaviour
     protected virtual void OnTriggerEnter2D(Collider2D collision) {
         if (collision.TryGetComponent<Enemy>(out Enemy enemy)) {
             enemy.OnDamaged(poweredDamage);
+            if (knockbackEnemy) enemy.ApplyKnockback(transform.position, 5f);
             if (destroyOnHit) Destroy(gameObject);
         }
     }

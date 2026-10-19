@@ -173,7 +173,7 @@ public class CastSpell : MonoBehaviour
         foreach (Collider2D colider in enemyColiders) {
             if (colider.TryGetComponent<Enemy>(out Enemy enemy)) {
                 if (freeze) {
-                    enemy.ApplyKnockBack(transform.position, 5f);
+                    enemy.ApplyKnockback(transform.position, 5f);
                     enemy.FreezeEnemy(freezeDuration);
                 } else enemy.OnDamaged(damage);
             }
@@ -185,10 +185,22 @@ public class CastSpell : MonoBehaviour
     }
 
     private void Orbit(float power) {
+
+        SpellUpgrade tier = GetUpgradeType(SpellType.Teleport);
+
+        SpawnOrbit(power, false, tier != SpellUpgrade.Base);
+
+        if (tier == SpellUpgrade.Upgrade2) {
+            SpawnOrbit(power, true, true);
+        }
+    }
+
+    private void SpawnOrbit(float power, bool reverse, bool applyKnockback) {
         GameObject orbitPrefab = Instantiate(this.orbitPrefab);
         RotatingOrb orb = orbitPrefab.GetComponent<RotatingOrb>();
-        orb.power = power; 
-        //add knockback effect
+        orb.power = power;
+        orb.reverseDirection = reverse;
+        orb.knockbackEnemy = applyKnockback;
     }
 
     private void Follow(float power) {
