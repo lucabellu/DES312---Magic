@@ -168,12 +168,12 @@ public class CastSpell : MonoBehaviour
 
     private void AreaAffect(Vector3 position, float power, float radius, bool freeze) {
         float damage = 10f;
-        float freezeDuration = 10f;
+        float freezeDuration = 1f;
         Collider2D[] enemyColiders = Physics2D.OverlapCircleAll(position, radius);
         foreach (Collider2D colider in enemyColiders) {
             if (colider.TryGetComponent<Enemy>(out Enemy enemy)) {
                 if (freeze) {
-                    enemy.ApplyKnockBack(transform.position, damage);
+                    enemy.ApplyKnockBack(transform.position, 5f);
                     enemy.FreezeEnemy(freezeDuration);
                 } else enemy.OnDamaged(damage);
             }

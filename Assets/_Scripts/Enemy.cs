@@ -131,7 +131,7 @@ public class Enemy : MonoBehaviour, IDamageable
     }
 
     public void ApplyKnockBack(Vector3 source, float force) {
-        Vector2 direction = (source - transform.position).normalized;
+        Vector2 direction = (transform.position - source).normalized;
         rb.AddForce(direction * force, ForceMode2D.Impulse);
     }
 
