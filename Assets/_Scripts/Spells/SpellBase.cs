@@ -31,7 +31,10 @@ public abstract class SpellBase : MonoBehaviour
     protected virtual void OnTriggerEnter2D(Collider2D collision) {
         if (collision.TryGetComponent<Enemy>(out Enemy enemy)) {
             enemy.OnDamaged(poweredDamage);
-            if (knockbackEnemy) enemy.ApplyKnockback(transform.position, 5f);
+            if (knockbackEnemy) {
+                enemy.ApplyKnockback(CastSpell.Instance.transform.position, 5f);
+                enemy.FreezeEnemy(0.5f);
+            }
             if (destroyOnHit) Destroy(gameObject);
         }
     }

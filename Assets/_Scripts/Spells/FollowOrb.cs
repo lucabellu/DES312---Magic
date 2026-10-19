@@ -3,7 +3,7 @@ using UnityEngine;
 public class FollowOrb : SpellBase
 {
     [SerializeField] private float lagTime;
-    [SerializeField] private float maxSpeed;
+    public float maxSpeed;
     private Vector3 velocity = Vector3.zero;
 
     public Camera camera;
@@ -16,6 +16,7 @@ public class FollowOrb : SpellBase
     }
 
     private void OnDestroy() {
+        PlayerMovement.Instance.SetMoveSpeed(false);
         CastSpell.Instance.canSpawnFollowOrb = true;
     }
 }

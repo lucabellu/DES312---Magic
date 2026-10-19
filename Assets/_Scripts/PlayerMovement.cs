@@ -10,7 +10,10 @@ public class PlayerMovement : MonoBehaviour, IDamageable
     private Rigidbody2D rb;
     private Vector2 movement;
 
-    [SerializeField] private float moveSpeed;
+    [SerializeField] private float baseMoveSpeed;
+    [SerializeField] private float buffedMoveSpeed;
+    private float currentMoveSpeed;
+
     [SerializeField] private float maxHealth;
     private float currentHealth;
 
@@ -32,6 +35,8 @@ public class PlayerMovement : MonoBehaviour, IDamageable
 
         currentHealth = maxHealth;
         iframeTimer = iframeDuration;
+
+        currentMoveSpeed = baseMoveSpeed;
     }
 
     private void Start() {
@@ -56,7 +61,7 @@ public class PlayerMovement : MonoBehaviour, IDamageable
     }
 
     private void FixedUpdate() {
-        rb.linearVelocity = movement.normalized * Time.fixedDeltaTime * moveSpeed;
+        rb.linearVelocity = movement.normalized * Time.fixedDeltaTime * currentMoveSpeed;
     }
 
     public void OnDamaged(float damage) {
@@ -78,6 +83,10 @@ public class PlayerMovement : MonoBehaviour, IDamageable
     public void Heal(float health) {
         currentHealth = Mathf.Min(currentHealth += health, maxHealth);
         OnHealthChanged?.Invoke(GetHealthPercentage());
+    }
+
+    public void SetMoveSpeed(bool increase) {
+        currentMoveSpeed = increase ? baseMoveSpeed : buffedMoveSpeed;
     }
 
     private float GetHealthPercentage() {

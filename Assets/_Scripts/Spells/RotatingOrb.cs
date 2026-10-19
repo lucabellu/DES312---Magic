@@ -6,13 +6,18 @@ public class RotatingOrb : SpellBase
     private float angle = 0f;
     public bool reverseDirection = false;
 
+    protected override void Start() {
+        base.Start();
+        if (reverseDirection) poweredSpeed *= -1;
+    }
+
     // Update is called once per frame
     private void Update()
     {
-        Rotate(poweredSpeed, reverseDirection);
+        Rotate(poweredSpeed);
     }
 
-    private void Rotate(float speed, bool reverse) {
+    private void Rotate(float speed) {
         Transform target = PlayerMovement.Instance.transform;
 
         float x = target.position.x + Mathf.Cos(angle) * radius;
@@ -20,8 +25,6 @@ public class RotatingOrb : SpellBase
         float z = target.position.z;
 
         transform.position = new Vector3(x, y, z);
-
-        if (reverse) poweredSpeed *= -1;
 
         angle += poweredSpeed * Time.deltaTime;
     }

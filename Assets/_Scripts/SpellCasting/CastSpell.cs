@@ -186,7 +186,7 @@ public class CastSpell : MonoBehaviour
 
     private void Orbit(float power) {
 
-        SpellUpgrade tier = GetUpgradeType(SpellType.Teleport);
+        SpellUpgrade tier = GetUpgradeType(SpellType.Orbit);
 
         SpawnOrbit(power, false, tier != SpellUpgrade.Base);
 
@@ -204,10 +204,17 @@ public class CastSpell : MonoBehaviour
     }
 
     private void Follow(float power) {
+
+        SpellUpgrade tier = GetUpgradeType(SpellType.Follow);
+
         GameObject followPrefab = Instantiate(this.followPrefab);
         FollowOrb orb = followPrefab.GetComponent<FollowOrb>();
         orb.power = power;
         orb.camera = camera;
+
+        orb.maxSpeed = tier == SpellUpgrade.Base ? 10 : 50;
+
+        if (tier == SpellUpgrade.Upgrade2) PlayerMovement.Instance.SetMoveSpeed(true);
 
         canSpawnFollowOrb = false;
     }
