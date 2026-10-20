@@ -1601,7 +1601,7 @@ MonoBehaviour:
   - {fileID: 4937254120207176121, guid: 540be247c3a6aa54a83e7700a98685c6, type: 3}
   - {fileID: -5017572320089744931, guid: 540be247c3a6aa54a83e7700a98685c6, type: 3}
   rockPrefab: {fileID: 5400564864555715479, guid: 458c6c44085dd004bb95b2e15320a595, type: 3}
-  rocksCount: 30
+  rocksCount: 50
 --- !u!4 &798324505
 Transform:
   m_ObjectHideFlags: 0
@@ -4128,14 +4128,14 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2069322184}
-  m_BodyType: 1
+  m_BodyType: 0
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -4146,7 +4146,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!1001 &2117805422
 PrefabInstance:
   m_ObjectHideFlags: 0

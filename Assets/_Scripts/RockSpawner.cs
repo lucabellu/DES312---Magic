@@ -21,7 +21,8 @@ public class RockSpawner : MonoBehaviour
         Rock rock = rockPrefab.GetComponent<Rock>();
 
         rock.spriteRenderer.sprite = randomSprite;
-        rock.boxCollider.size = rock.spriteRenderer.bounds.size;  
+        rock.boxCollider.size = rock.spriteRenderer.bounds.size;
+        rock.boxCollider.offset = new Vector2(0, 1.2f);
     }
 
     private Vector3 RandomPosition() {

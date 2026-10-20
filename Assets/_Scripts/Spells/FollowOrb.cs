@@ -10,6 +10,7 @@ public class FollowOrb : SpellBase
     public Camera camera;
 
     protected override void Start() {
+        base.Start();
         Destroy(gameObject, lifeTime);
     }
 

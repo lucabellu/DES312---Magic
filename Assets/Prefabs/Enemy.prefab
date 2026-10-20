@@ -94,10 +94,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 343aa61d82d2905429c0d811abb2c6de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  scrollDropChance: 0.1
   scrollPrefab: {fileID: 8797338487732194096, guid: c84ba341de05b4742ad6f2b8c8c8b242, type: 3}
   bigEnemyHealthMulti: 1
   stopDistance: 2
+  isMenuEnemy: 0
 --- !u!50 &-5142979433227178282
 Rigidbody2D:
   serializedVersion: 5
@@ -320,7 +320,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 12c0d95a6fd45b54eac3416017e7cbf3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
