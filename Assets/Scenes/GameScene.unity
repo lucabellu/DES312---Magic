@@ -4029,11 +4029,11 @@ MonoBehaviour:
   canSpawnFollowOrb: 1
   spellThresholdEntries:
   - spellType: 0
-    thresholds: {x: 10, y: 20}
+    thresholds: {x: 10, y: 30}
   - spellType: 1
     thresholds: {x: 2, y: 5}
   - spellType: 2
-    thresholds: {x: 10, y: 20}
+    thresholds: {x: 10, y: 25}
   - spellType: 3
     thresholds: {x: 4, y: 8}
   - spellType: 4

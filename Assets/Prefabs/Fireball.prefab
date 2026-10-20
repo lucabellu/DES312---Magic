@@ -159,9 +159,10 @@ MonoBehaviour:
   baseLifetime: 5
   destroyOnHit: 0
   knockbackEnemy: 0
-  powerMultiplier: 5
+  powerMultiplier: 2
   power: 0
   target: {fileID: 0}
+  speed: 0
 --- !u!50 &4760207883580026615
 Rigidbody2D:
   serializedVersion: 5
