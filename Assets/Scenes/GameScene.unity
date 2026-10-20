@@ -1556,6 +1556,67 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 655329450}
   m_CullTransparentMesh: 1
+--- !u!1 &798324503
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 798324505}
+  - component: {fileID: 798324504}
+  m_Layer: 0
+  m_Name: RockSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &798324504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 798324503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0291ad9430134af4aac5fd14bae0be38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RockSpawner
+  rockSprites:
+  - {fileID: 1887494081247492234, guid: 540be247c3a6aa54a83e7700a98685c6, type: 3}
+  - {fileID: 2007986136508003152, guid: 540be247c3a6aa54a83e7700a98685c6, type: 3}
+  - {fileID: -5091828049805951605, guid: 540be247c3a6aa54a83e7700a98685c6, type: 3}
+  - {fileID: -4209556597541047147, guid: 540be247c3a6aa54a83e7700a98685c6, type: 3}
+  - {fileID: -5342935890121459157, guid: 540be247c3a6aa54a83e7700a98685c6, type: 3}
+  - {fileID: -7073761113175812397, guid: 540be247c3a6aa54a83e7700a98685c6, type: 3}
+  - {fileID: -2427098341007487093, guid: 540be247c3a6aa54a83e7700a98685c6, type: 3}
+  - {fileID: 9019416115260902278, guid: 540be247c3a6aa54a83e7700a98685c6, type: 3}
+  - {fileID: 8555942595556936778, guid: 540be247c3a6aa54a83e7700a98685c6, type: 3}
+  - {fileID: -8883485803396988322, guid: 540be247c3a6aa54a83e7700a98685c6, type: 3}
+  - {fileID: -4354885203342741706, guid: 540be247c3a6aa54a83e7700a98685c6, type: 3}
+  - {fileID: 5988592372020549448, guid: 540be247c3a6aa54a83e7700a98685c6, type: 3}
+  - {fileID: 4937254120207176121, guid: 540be247c3a6aa54a83e7700a98685c6, type: 3}
+  - {fileID: -5017572320089744931, guid: 540be247c3a6aa54a83e7700a98685c6, type: 3}
+  rockPrefab: {fileID: 5400564864555715479, guid: 458c6c44085dd004bb95b2e15320a595, type: 3}
+  rocksCount: 30
+--- !u!4 &798324505
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 798324503}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &832412487
 GameObject:
   m_ObjectHideFlags: 0
@@ -3124,7 +3185,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 592, y: -439.99994}
+  m_AnchoredPosition: {x: 641.4, y: -468.4}
   m_SizeDelta: {x: 636.8688, y: 143.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1665180635
@@ -3237,7 +3298,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 125.3, y: 100}
+  m_AnchoredPosition: {x: 85.1, y: 74.6}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1772719486
@@ -3274,7 +3335,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 363, y: 103}
+  m_AnchoredPosition: {x: 412.40002, y: 74.599945}
   m_SizeDelta: {x: 100, y: 125}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1772719488
@@ -3762,7 +3823,7 @@ GameObject:
   - component: {fileID: 2029167718}
   - component: {fileID: 2029167719}
   m_Layer: 0
-  m_Name: Spawner
+  m_Name: EnemySpawner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3968,13 +4029,13 @@ MonoBehaviour:
   canSpawnFollowOrb: 1
   spellThresholdEntries:
   - spellType: 0
-    thresholds: {x: 15, y: 30}
-  - spellType: 1
     thresholds: {x: 5, y: 10}
+  - spellType: 1
+    thresholds: {x: 2, y: 5}
   - spellType: 2
-    thresholds: {x: 10, y: 20}
+    thresholds: {x: 5, y: 10}
   - spellType: 3
-    thresholds: {x: 1, y: 2}
+    thresholds: {x: 2, y: 4}
   - spellType: 4
     thresholds: {x: 5, y: 10}
   - spellType: 5
@@ -4182,7 +4243,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 581, y: -333}
+  m_AnchoredPosition: {x: 630.4, y: -361.40005}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2137615843
@@ -4301,3 +4362,4 @@ SceneRoots:
   - {fileID: 648835938}
   - {fileID: 1284624608}
   - {fileID: 2117805422}
+  - {fileID: 798324505}
