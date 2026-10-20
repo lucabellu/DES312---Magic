@@ -3819,17 +3819,17 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 1
-      inSlope: 0.0033333334
-      outSlope: 0.0033333334
+      inSlope: 0.006666667
+      outSlope: 0.006666667
       tangentMode: 34
       weightedMode: 0
       inWeight: 0
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 600
+      time: 300
       value: 3
-      inSlope: 0.0033333334
-      outSlope: 0.0033333334
+      inSlope: 0.006666667
+      outSlope: 0.006666667
       tangentMode: 34
       weightedMode: 0
       inWeight: 0.33333334
@@ -3968,13 +3968,13 @@ MonoBehaviour:
   canSpawnFollowOrb: 1
   spellThresholdEntries:
   - spellType: 0
-    thresholds: {x: 5, y: 10}
+    thresholds: {x: 15, y: 30}
   - spellType: 1
-    thresholds: {x: 1, y: 2}
-  - spellType: 2
-    thresholds: {x: 1, y: 2}
-  - spellType: 3
     thresholds: {x: 5, y: 10}
+  - spellType: 2
+    thresholds: {x: 10, y: 20}
+  - spellType: 3
+    thresholds: {x: 1, y: 2}
   - spellType: 4
     thresholds: {x: 5, y: 10}
   - spellType: 5

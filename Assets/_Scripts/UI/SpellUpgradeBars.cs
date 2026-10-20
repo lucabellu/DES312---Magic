@@ -35,7 +35,7 @@ public class SpellUpgradeBars : MonoBehaviour
                 break;
 
                 case SpellType.Orbit:
-                teleportSlider.value = progress;
+                orbitSlider.value = progress;
                 break;
 
                 case SpellType.Teleport:

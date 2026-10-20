@@ -5,8 +5,13 @@ public class FollowOrb : SpellBase
     [SerializeField] private float lagTime;
     public float maxSpeed;
     private Vector3 velocity = Vector3.zero;
+    public float lifeTime;
 
     public Camera camera;
+
+    protected override void Start() {
+        Destroy(gameObject, lifeTime);
+    }
 
     private void Update()
     {

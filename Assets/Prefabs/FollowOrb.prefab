@@ -245,14 +245,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5489ca32fa34354eb58fb6cd0e3e7e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FollowOrb
-  baseDamage: 2
+  baseDamage: 5
   baseSpeed: 0
   baseLifetime: 10
   destroyOnHit: 0
+  knockbackEnemy: 0
   powerMultiplier: 2
   power: 0
   lagTime: 0.1
   maxSpeed: 50
+  lifeTime: 0
   camera: {fileID: 0}
 --- !u!58 &8961624592016079733
 CircleCollider2D:

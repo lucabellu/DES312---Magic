@@ -86,7 +86,7 @@ public class PlayerMovement : MonoBehaviour, IDamageable
     }
 
     public void SetMoveSpeed(bool increase) {
-        currentMoveSpeed = increase ? baseMoveSpeed : buffedMoveSpeed;
+        currentMoveSpeed = increase ? buffedMoveSpeed : baseMoveSpeed;
     }
 
     private float GetHealthPercentage() {

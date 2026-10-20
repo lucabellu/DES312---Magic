@@ -140,22 +140,23 @@ public class CastSpell : MonoBehaviour
         Transform closestEnemy = GetClosestEnemy(EnemySpawner.Instance.enemies);
 
         if (tier == SpellUpgrade.Base) {
-            SpawnFireball(power, GetClosestEnemy(EnemySpawner.Instance.enemies), true);
+            SpawnFireball(power, GetClosestEnemy(EnemySpawner.Instance.enemies), true, tier != SpellUpgrade.Base);
         } else {
 
             Transform randomEnemy = EnemySpawner.Instance.enemies[UnityEngine.Random.Range(0, EnemySpawner.Instance.enemies.Count)];
 
-            SpawnFireball(power, GetClosestEnemy(EnemySpawner.Instance.enemies), tier == SpellUpgrade.Upgrade1);
-            SpawnFireball(power, randomEnemy, tier == SpellUpgrade.Upgrade1);
+            SpawnFireball(power, GetClosestEnemy(EnemySpawner.Instance.enemies), tier == SpellUpgrade.Upgrade1, tier != SpellUpgrade.Base);
+            SpawnFireball(power, randomEnemy, tier == SpellUpgrade.Upgrade1, tier != SpellUpgrade.Base);
         }
     }
 
-    private void SpawnFireball(float power, Transform target, bool destroyOnHit) {
+    private void SpawnFireball(float power, Transform target, bool destroyOnHit, bool upgraded) {
         GameObject fireballProjectile = Instantiate(this.fireballProjectile, transform.position, Quaternion.identity);
         Fireball fireball = fireballProjectile.GetComponent<Fireball>();
         fireball.power = power;
         fireball.target = target;
         fireball.destroyOnHit = destroyOnHit;
+        fireball.speed = upgraded ? 5 : 3;
     }
 
     private void Teleport(float power) {
@@ -216,7 +217,8 @@ public class CastSpell : MonoBehaviour
         orb.power = power;
         orb.camera = camera;
 
-        orb.maxSpeed = tier == SpellUpgrade.Base ? 10 : 50;
+        orb.maxSpeed = tier == SpellUpgrade.Base ? 15 : 50;
+        orb.lifeTime = tier == SpellUpgrade.Base ? 5 : 10;
 
         if (tier == SpellUpgrade.Upgrade2) PlayerMovement.Instance.SetMoveSpeed(true);
 
