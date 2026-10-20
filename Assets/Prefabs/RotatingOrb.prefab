@@ -366,10 +366,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RotatingOrb
   baseDamage: 4
   baseSpeed: 1
-  baseLifetime: 7
+  baseLifetime: 5
   destroyOnHit: 0
   knockbackEnemy: 0
-  powerMultiplier: 4
+  powerMultiplier: 1
   power: 0
   radius: 8
   reverseDirection: 0
