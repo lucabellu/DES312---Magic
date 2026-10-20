@@ -96,7 +96,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   scrollPrefab: {fileID: 8797338487732194096, guid: c84ba341de05b4742ad6f2b8c8c8b242, type: 3}
   bigEnemyHealthMulti: 5
-  stopDistance: 2
+  stopDistance: 4
   isMenuEnemy: 0
 --- !u!50 &-5142979433227178282
 Rigidbody2D:

@@ -76,7 +76,7 @@ public class PlayerMovement : MonoBehaviour, IDamageable
         if (currentHealth <= 0) {
             //freeze time
             //show end screen with run stats
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            SceneManager.LoadScene(0); //SceneManager.GetActiveScene().buildIndex);
         }
     }
 
