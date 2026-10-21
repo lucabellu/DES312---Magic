@@ -216,7 +216,7 @@ public class CastSpell : MonoBehaviour
         orb.camera = camera;
 
         orb.maxSpeed = tier == SpellUpgrade.Base ? 15 : 50;
-        orb.lifeTime = tier == SpellUpgrade.Base ? 5 : 10;
+        orb.lifeTime = tier == SpellUpgrade.Base ? 7 : 10;
 
         if (tier == SpellUpgrade.Upgrade2) PlayerMovement.Instance.SetMoveSpeed(true);
 

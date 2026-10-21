@@ -29,7 +29,8 @@ public class EnemySpawner : MonoBehaviour
 
     [SerializeField] private AnimationCurve scalingCurve = AnimationCurve.Linear(0, 0, 1, 1);
 
-    [SerializeField] private bool isInMenu = false;   
+    [SerializeField] private bool isInMenu = false;
+
 
 
     private void Awake() {
@@ -61,13 +62,13 @@ public class EnemySpawner : MonoBehaviour
 
         GameObject enemyPrefab = Random.value >= bigEnemySpawnChance ? Instantiate(this.enemyPrefab, spawnPosition, Quaternion.identity) : Instantiate(this.bigEnemyPrefab, spawnPosition, Quaternion.identity);
         Enemy enemy = enemyPrefab.GetComponent<Enemy>();
-        float scaling = scalingCurve.Evaluate(Time.time);
+        float scaling = scalingCurve.Evaluate(TimeTracker.Instance.timeElapsed);
         enemy.InitialiseStats(enemyMoveSpeed * scaling, enemyDamage * scaling, enemyAttackDelay, enemyHealth * scaling, scrollDropChance * 1/(scaling * 2)); //can add seperate scalars for different variables if needed
         enemy.SetSprite(GetRandomEnemySprite());
 
         enemies.Add(enemy.transform);
 
-        timeBetweenEnemySpawns = Mathf.Max(0.1f, timeBetweenEnemySpawns -= scalingCurve.Evaluate(Time.time) * timeBetweenEnemySpawnsScaling);
+        timeBetweenEnemySpawns = Mathf.Max(0.1f, timeBetweenEnemySpawns -= scalingCurve.Evaluate(TimeTracker.Instance.timeElapsed) * timeBetweenEnemySpawnsScaling);
     }
 
     private Sprite GetRandomEnemySprite() {

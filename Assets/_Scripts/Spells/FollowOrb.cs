@@ -11,6 +11,7 @@ public class FollowOrb : SpellBase
 
     protected override void Start() {
         base.Start();
+        transform.position = CastSpell.Instance.transform.position;
         Destroy(gameObject, lifeTime);
     }
 
