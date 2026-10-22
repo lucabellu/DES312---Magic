@@ -371,6 +371,7 @@ MonoBehaviour:
   knockbackEnemy: 0
   powerMultiplier: 1
   power: 0
+  spellType: 2
   radius: 8
   reverseDirection: 0
 --- !u!58 &6109741626388269146

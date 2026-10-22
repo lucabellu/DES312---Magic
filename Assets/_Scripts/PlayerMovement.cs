@@ -25,6 +25,10 @@ public class PlayerMovement : MonoBehaviour, IDamageable
 
     private SpriteRenderer playerSprite;
 
+    [SerializeField] private EndScreen endScreen;
+
+    public Action OnPlayerDeath;
+
     private void Awake() {
         rb = GetComponent<Rigidbody2D>();
         playerSprite = GetComponentInChildren<SpriteRenderer>();
@@ -74,9 +78,7 @@ public class PlayerMovement : MonoBehaviour, IDamageable
         StartCoroutine(HitFlash());
 
         if (currentHealth <= 0) {
-            //freeze time
-            //show end screen with run stats
-            SceneManager.LoadScene(0); //SceneManager.GetActiveScene().buildIndex);
+            OnPlayerDeath?.Invoke();
         }
     }
 

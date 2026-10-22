@@ -37,6 +37,11 @@ public class CastSpell : MonoBehaviour
     public Action<SpellUpgrade, SpellType> OnSpellUpgraded;
     public Action<float, SpellType> OnSpellUsed;
 
+    private float fireballDamage;
+    private float orbitDamage;
+    private float followDamage;
+    private float teleportDamage;
+
 
     private void Awake() {
         if (Instance == null)
@@ -52,6 +57,8 @@ public class CastSpell : MonoBehaviour
         foreach (var entry in spellThresholdEntries) {
             spellUpgradeThresholds[entry.spellType] = entry.thresholds;
         }
+
+        ResetStats();
     }
 
 
@@ -178,7 +185,12 @@ public class CastSpell : MonoBehaviour
                 if (freeze) {
                     enemy.ApplyKnockback(transform.position, 5f);
                     enemy.FreezeEnemy(freezeDuration);
-                } else enemy.OnDamaged(damage);
+                    enemy.OnDamaged(damage);
+                    CastSpell.Instance.UpdateStat(SpellType.Teleport, damage);
+                } else {
+                    enemy.OnDamaged(damage);
+                    CastSpell.Instance.UpdateStat(SpellType.Teleport, damage);
+                }
             }
         }
     }
@@ -288,9 +300,52 @@ public class CastSpell : MonoBehaviour
         yield return new WaitForSeconds(.5f);
         magicCircle.SetActive(false);
     }
+
+    public void UpdateStat(SpellType stat, float amount) {
+        switch (stat) {
+            case SpellType.Fireball:
+                fireballDamage += amount;
+                break;
+            case SpellType.Orbit:
+                orbitDamage += amount;
+                break;
+            case SpellType.Follow:
+                followDamage += amount;
+                break;
+            case SpellType.Teleport:
+                teleportDamage += amount; 
+                break;
+        }
+    }
+
+    public void ResetStats() {
+        UpdateStat(SpellType.Fireball, 0);
+        UpdateStat(SpellType.Orbit, 0);
+        UpdateStat(SpellType.Follow, 0);
+        UpdateStat(SpellType.Teleport, 0);
+    }
+
+    public GameStats Stats() {
+        GameStats stats = new GameStats();
+        stats.timeElapsed = TimeTracker.Instance.timeElapsed;
+        stats.fireballDamage = fireballDamage;
+        stats.orbitDamage = orbitDamage;
+        stats.followDamage = followDamage;
+        stats.teleportDamage = teleportDamage;
+
+        return stats;
+    }
 }
 
 public enum ScrollUI {
     Add,
     Remove,
+}
+
+public struct GameStats {
+    public float timeElapsed;
+    public float fireballDamage;
+    public float orbitDamage;
+    public float followDamage;
+    public float teleportDamage;
 }

@@ -13,7 +13,7 @@ public abstract class SpellBase : MonoBehaviour
 
     public float power;
 
-
+    [SerializeField] private SpellType spellType;
 
     protected float poweredDamage;
     protected float poweredSpeed;
@@ -31,6 +31,7 @@ public abstract class SpellBase : MonoBehaviour
     protected virtual void OnTriggerEnter2D(Collider2D collision) {
         if (collision.TryGetComponent<Enemy>(out Enemy enemy)) {
             enemy.OnDamaged(poweredDamage);
+            CastSpell.Instance.UpdateStat(spellType, poweredDamage);
             if (knockbackEnemy) {
                 enemy.ApplyKnockback(CastSpell.Instance.transform.position, 5f);
                 enemy.FreezeEnemy(0.5f);

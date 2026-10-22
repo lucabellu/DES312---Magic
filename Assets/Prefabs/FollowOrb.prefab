@@ -252,6 +252,7 @@ MonoBehaviour:
   knockbackEnemy: 0
   powerMultiplier: 4
   power: 0
+  spellType: 3
   lagTime: 0.1
   maxSpeed: 50
   lifeTime: 0
