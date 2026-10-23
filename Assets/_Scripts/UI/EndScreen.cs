@@ -33,6 +33,10 @@ public class EndScreen : MonoBehaviour
         ShowMenu();
     }
 
+    private void Awake() {
+        endScreenContainer.SetActive(false);
+    }
+
     public void ShowMenu() {
         Time.timeScale = 0f;
         hud.SetActive(false);
@@ -40,11 +44,12 @@ public class EndScreen : MonoBehaviour
     }
 
     public void SetStats(GameStats stats) {
-        timeLastedText.text = Mathf.Floor(stats.timeElapsed / 60).ToString("00") + " : " + Mathf.FloorToInt(stats.timeElapsed % 60).ToString("00");
-        fireballStats.text = $"Fireball damage: {stats.fireballDamage}, DPS: {stats.fireballDamage / stats.timeElapsed}";
-        followStats.text = $"Follow damage: {stats.followDamage}, DPS: {stats.followDamage / stats.timeElapsed}";
-        orbitStats.text = $"Orbit damage: {stats.orbitDamage}, DPS: {stats.orbitDamage / stats.timeElapsed}";
-        teleportStats.text = $"Teleport damage: {stats.teleportDamage}, DPS: {stats.teleportDamage / stats.timeElapsed}";
+        timeLastedText.text = $"Time lasted: {Mathf.Floor(stats.timeElapsed / 60).ToString("00") + " : " + Mathf.FloorToInt(stats.timeElapsed % 60).ToString("00")}";
+        fireballStats.text = $"Fireball damage: {stats.fireballDamage}, DPS: {(int)stats.fireballDamage / (int)stats.timeElapsed}";
+        followStats.text = $"Follow damage: {stats.followDamage}, DPS: {(int)stats.followDamage / (int)stats.timeElapsed}";
+        orbitStats.text = $"Orbit damage: {stats.orbitDamage}, DPS: {(int)stats.orbitDamage / (int)stats.timeElapsed}";
+        teleportStats.text = $"Teleport damage: {stats.teleportDamage}, DPS: {(int)stats.teleportDamage / (int)stats.timeElapsed}";
+        totalDamageText.text = $"Total damage: {stats.totalDamage}, DPS: {(int)stats.totalDamage / (int)stats.timeElapsed}";
     }
 
     public void RestartGame() {

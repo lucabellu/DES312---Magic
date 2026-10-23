@@ -328,10 +328,11 @@ public class CastSpell : MonoBehaviour
     public GameStats Stats() {
         GameStats stats = new GameStats();
         stats.timeElapsed = TimeTracker.Instance.timeElapsed;
-        stats.fireballDamage = fireballDamage;
-        stats.orbitDamage = orbitDamage;
-        stats.followDamage = followDamage;
-        stats.teleportDamage = teleportDamage;
+        stats.fireballDamage = (int)fireballDamage;
+        stats.orbitDamage = (int)orbitDamage;
+        stats.followDamage = (int)followDamage;
+        stats.teleportDamage = (int)teleportDamage;
+        stats.totalDamage = (int)fireballDamage + (int)orbitDamage + (int)followDamage + (int)teleportDamage;
 
         return stats;
     }
@@ -348,4 +349,5 @@ public struct GameStats {
     public float orbitDamage;
     public float followDamage;
     public float teleportDamage;
+    public float totalDamage;
 }
