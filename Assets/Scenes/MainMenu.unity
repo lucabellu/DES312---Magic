@@ -728,11 +728,11 @@ MonoBehaviour:
   canSpawnFollowOrb: 1
   spellThresholdEntries:
   - spellType: 0
-    thresholds: {x: 10, y: 30}
+    thresholds: {x: 15, y: 40}
   - spellType: 1
-    thresholds: {x: 2, y: 5}
+    thresholds: {x: 3, y: 6}
   - spellType: 2
-    thresholds: {x: 10, y: 25}
+    thresholds: {x: 10, y: 20}
   - spellType: 3
     thresholds: {x: 4, y: 8}
   - spellType: 4

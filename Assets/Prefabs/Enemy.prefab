@@ -98,6 +98,8 @@ MonoBehaviour:
   bigEnemyHealthMulti: 1
   stopDistance: 3
   isMenuEnemy: 0
+  damageTextPrefab: {fileID: 1406747584556147846, guid: 1d1c5bd92b9bc884f894eb38c6b84db8, type: 3}
+  damageTextOffset: {x: 2, y: 2, z: 0}
 --- !u!50 &-5142979433227178282
 Rigidbody2D:
   serializedVersion: 5

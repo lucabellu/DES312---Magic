@@ -26,6 +26,9 @@ public class Enemy : MonoBehaviour, IDamageable
 
     [SerializeField] private bool isMenuEnemy = false;
 
+    [SerializeField] private GameObject damageTextPrefab;
+    [SerializeField] private Vector3 damageTextOffset;
+
     private void Awake() {
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
@@ -91,6 +94,8 @@ public class Enemy : MonoBehaviour, IDamageable
 
     public void OnDamaged(float damage) {
         health -= damage;
+        GameObject damageText = Instantiate(damageTextPrefab, transform.position + damageTextOffset, Quaternion.identity);
+        damageText.GetComponent<DamageNumber>().SetText(damage);
         StartCoroutine(HitFlash());
     }
 
