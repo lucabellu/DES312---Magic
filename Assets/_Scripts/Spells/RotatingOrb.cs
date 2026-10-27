@@ -9,6 +9,7 @@ public class RotatingOrb : SpellBase
     protected override void Start() {
         base.Start();
         if (reverseDirection) poweredSpeed *= -1;
+        transform.position = PlayerMovement.Instance.transform.position;
     }
 
     // Update is called once per frame
