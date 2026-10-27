@@ -63,7 +63,7 @@ public class EnemySpawner : MonoBehaviour
         GameObject enemyPrefab = Random.value >= bigEnemySpawnChance ? Instantiate(this.enemyPrefab, spawnPosition, Quaternion.identity) : Instantiate(this.bigEnemyPrefab, spawnPosition, Quaternion.identity);
         Enemy enemy = enemyPrefab.GetComponent<Enemy>();
         float scaling = scalingCurve.Evaluate(TimeTracker.Instance.timeElapsed);
-        enemy.InitialiseStats(enemyMoveSpeed * scaling, enemyDamage * scaling, enemyAttackDelay, enemyHealth * scaling, scrollDropChance * 1/(scaling * 2)); //can add seperate scalars for different variables if needed
+        enemy.InitialiseStats(enemyMoveSpeed * scaling * 0.75f, enemyDamage * scaling, enemyAttackDelay, enemyHealth * scaling, scrollDropChance * 1/(scaling * 2)); //can add seperate scalars for different variables if needed
         enemy.SetSprite(GetRandomEnemySprite());
 
         enemies.Add(enemy.transform);

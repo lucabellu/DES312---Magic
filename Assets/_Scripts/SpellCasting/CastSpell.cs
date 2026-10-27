@@ -12,6 +12,7 @@ public class CastSpell : MonoBehaviour
     [SerializeField] private GameObject orbitPrefab;
     [SerializeField] private GameObject followPrefab;
     [SerializeField] private GameObject magicCircle;
+    [SerializeField] private GameObject teleportEffect;
     [SerializeField] private float freezeDuration;
 
     [SerializeField] private Camera camera;
@@ -179,6 +180,9 @@ public class CastSpell : MonoBehaviour
     private void AreaAffect(Vector3 position, float power, float radius, bool freeze) {
         float damage = 10f;
         float freezeDuration = 1f;
+
+        StartCoroutine(TeleportEffect());
+
         Collider2D[] enemyColiders = Physics2D.OverlapCircleAll(position, radius);
         foreach (Collider2D colider in enemyColiders) {
             if (colider.TryGetComponent<Enemy>(out Enemy enemy)) {
@@ -193,6 +197,14 @@ public class CastSpell : MonoBehaviour
                 }
             }
         }
+    }
+
+    private IEnumerator TeleportEffect() {
+        teleportEffect.SetActive(true);
+
+        yield return new WaitForSeconds(0.25f);
+        
+        teleportEffect.SetActive(false);
     }
 
     private void Heal(float power) {

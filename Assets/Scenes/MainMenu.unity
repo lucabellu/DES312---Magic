@@ -718,6 +718,7 @@ MonoBehaviour:
   orbitPrefab: {fileID: 8733524706302914222, guid: e957c1303a911794284bb562499f904e, type: 3}
   followPrefab: {fileID: 9068504651477653538, guid: 2e841cecd381ab8448fb18e1f61230d5, type: 3}
   magicCircle: {fileID: 1632085274}
+  teleportEffect: {fileID: 0}
   freezeDuration: 6
   camera: {fileID: 1245689605}
   activeScrolls: 
@@ -730,7 +731,7 @@ MonoBehaviour:
   - spellType: 0
     thresholds: {x: 15, y: 40}
   - spellType: 1
-    thresholds: {x: 3, y: 6}
+    thresholds: {x: 2, y: 6}
   - spellType: 2
     thresholds: {x: 10, y: 20}
   - spellType: 3
@@ -3227,18 +3228,36 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 1
-      inSlope: 0.0033333334
-      outSlope: 0.0033333334
+      value: 0.5
+      inSlope: 0.010412612
+      outSlope: 0.010412612
       tangentMode: 34
       weightedMode: 0
       inWeight: 0
       outWeight: 0.33333334
     - serializedVersion: 3
+      time: 50.524147
+      value: 1.0260884
+      inSlope: 0.0073979143
+      outSlope: 0.0073979143
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 300
+      value: 2.119595
+      inSlope: 0.0069922833
+      outSlope: 0.0069922833
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
       time: 600
-      value: 3
-      inSlope: 0.0033333334
-      outSlope: 0.0033333334
+      value: 5
+      inSlope: 0.00960135
+      outSlope: 0.00960135
       tangentMode: 34
       weightedMode: 0
       inWeight: 0.33333334
