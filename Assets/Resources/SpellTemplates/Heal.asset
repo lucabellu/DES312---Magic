@@ -15,7 +15,7 @@ MonoBehaviour:
   spellName: Heal
   description: 
   spellType: 5
-  spellActivateThreshold: 0
+  spellActivateThreshold: 0.75
   upgrade1castAmount: 0
   upgrade2castAmount: 0
   powerCurve:
