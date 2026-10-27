@@ -682,7 +682,7 @@ MonoBehaviour:
   buffedMoveSpeed: 600
   maxHealth: 100
   iframeDuration: 1
-  endScreen: {fileID: 0}
+  speedTrail: {fileID: 0}
 --- !u!4 &586315213
 Transform:
   m_ObjectHideFlags: 0

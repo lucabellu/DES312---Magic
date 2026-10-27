@@ -25,9 +25,9 @@ public class PlayerMovement : MonoBehaviour, IDamageable
 
     private SpriteRenderer playerSprite;
 
-    [SerializeField] private EndScreen endScreen;
-
     public Action OnPlayerDeath;
+
+    [SerializeField] private GameObject speedTrail;
 
     private void Awake() {
         rb = GetComponent<Rigidbody2D>();
@@ -89,6 +89,7 @@ public class PlayerMovement : MonoBehaviour, IDamageable
 
     public void SetMoveSpeed(bool increase) {
         currentMoveSpeed = increase ? buffedMoveSpeed : baseMoveSpeed;
+        speedTrail.SetActive(increase);
     }
 
     private float GetHealthPercentage() {
