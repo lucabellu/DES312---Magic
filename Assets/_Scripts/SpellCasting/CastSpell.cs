@@ -94,8 +94,11 @@ public class CastSpell : MonoBehaviour
             }
         }
 
+        if (!canSpawnFollowOrb && spell.spellType == SpellType.Follow) return;
+
         float power = spell.EvaluatePower(score);
         Debug.Log($"Cast {spell.spellName} at {score} strength");
+
         ActivateSpell(spell.spellType, power);
     }
 
@@ -132,7 +135,7 @@ public class CastSpell : MonoBehaviour
                 Orbit(power);
                 break;
             case SpellType.Follow:
-                if (canSpawnFollowOrb) Follow(power);
+                Follow(power);
                 break;
             case SpellType.Freeze:
                 Freeze(power);
