@@ -6,6 +6,7 @@ public class RockSpawner : MonoBehaviour
     [SerializeField] private List<Sprite> rockSprites;
     [SerializeField] private GameObject rockPrefab;
     [SerializeField] private int rocksCount;
+    [SerializeField] private int spawnRange;
 
     private void Start() {
 
@@ -26,6 +27,6 @@ public class RockSpawner : MonoBehaviour
     }
 
     private Vector3 RandomPosition() {
-        return new Vector3(Random.Range(-100, 100), Random.Range(-100, 100), 0);
+        return new Vector3(Random.Range(-spawnRange, spawnRange), Random.Range(-spawnRange, spawnRange), 0);
     }
 }

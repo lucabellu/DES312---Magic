@@ -8,7 +8,7 @@ public class PlayerMovement : MonoBehaviour, IDamageable
     public static PlayerMovement Instance { get; private set; }
 
     private Rigidbody2D rb;
-    private Vector2 movement;
+    public Vector2 movement { get; private set; }
 
     [SerializeField] private float baseMoveSpeed;
     [SerializeField] private float buffedMoveSpeed;

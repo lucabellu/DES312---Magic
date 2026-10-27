@@ -29,6 +29,8 @@ public class Enemy : MonoBehaviour, IDamageable
     [SerializeField] private GameObject damageTextPrefab;
     [SerializeField] private Vector3 damageTextOffset;
 
+    private float teleportTimer;
+
     private void Awake() {
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
@@ -61,6 +63,17 @@ public class Enemy : MonoBehaviour, IDamageable
         } else {
             canMove = false;
             if (!isFrozen && !isMenuEnemy) Attack();
+        }
+
+        teleportTimer -= Time.deltaTime;
+
+        if (teleportTimer < 0) {
+
+            teleportTimer = 5f;
+
+            if (IsOutOfRange()) {
+                transform.position = TeleportPosition();
+            }
         }
     }
 
@@ -144,6 +157,20 @@ public class Enemy : MonoBehaviour, IDamageable
         if (UnityEngine.Random.value <= scrollDropChance) {
             Instantiate(scrollPrefab, transform.position, Quaternion.identity);
         }
+    }
+
+    private bool IsOutOfRange() {
+        return Vector2.Distance(transform.position, PlayerMovement.Instance.transform.position) > 50f;
+    }
+
+    private Vector3 TeleportPosition() {
+
+        Vector3 playerPos = PlayerMovement.Instance.transform.position;
+        Vector2 playerMovement = PlayerMovement.Instance.movement;
+
+        if (playerMovement.magnitude < 0.1f) return (Vector2)playerPos + Vector2.right * 50f; // prevent enemies spawning on player when standing still
+
+        return (Vector2)playerPos + playerMovement.normalized * 50f;
     }
 
 }
