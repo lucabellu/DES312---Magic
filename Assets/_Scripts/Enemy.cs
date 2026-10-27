@@ -128,6 +128,8 @@ public class Enemy : MonoBehaviour, IDamageable
         if (health <= 0) {
             EnemySpawner.Instance.enemies.Remove(transform);
             TrySpawnScroll();
+            EnemyCounter.Instance.IncreaseCounter();
+            CastSpell.Instance.enemiesDefeated++;
             Destroy(gameObject);
         }
     }

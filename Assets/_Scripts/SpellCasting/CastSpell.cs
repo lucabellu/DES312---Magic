@@ -42,6 +42,7 @@ public class CastSpell : MonoBehaviour
     private float orbitDamage;
     private float followDamage;
     private float teleportDamage;
+    public int enemiesDefeated;
 
 
     private void Awake() {
@@ -59,7 +60,11 @@ public class CastSpell : MonoBehaviour
             spellUpgradeThresholds[entry.spellType] = entry.thresholds;
         }
 
-        ResetStats();
+        fireballDamage = 0;
+        orbitDamage = 0;
+        followDamage = 0;
+        teleportDamage = 0;
+        enemiesDefeated = 0;
     }
 
 
@@ -330,13 +335,6 @@ public class CastSpell : MonoBehaviour
         }
     }
 
-    public void ResetStats() {
-        UpdateStat(SpellType.Fireball, 0);
-        UpdateStat(SpellType.Orbit, 0);
-        UpdateStat(SpellType.Follow, 0);
-        UpdateStat(SpellType.Teleport, 0);
-    }
-
     public GameStats Stats() {
         GameStats stats = new GameStats();
         stats.timeElapsed = TimeTracker.Instance.timeElapsed;
@@ -345,6 +343,7 @@ public class CastSpell : MonoBehaviour
         stats.followDamage = (int)followDamage;
         stats.teleportDamage = (int)teleportDamage;
         stats.totalDamage = (int)fireballDamage + (int)orbitDamage + (int)followDamage + (int)teleportDamage;
+        stats.enemiesDefeated = enemiesDefeated;
 
         return stats;
     }
@@ -362,4 +361,5 @@ public struct GameStats {
     public float followDamage;
     public float teleportDamage;
     public float totalDamage;
+    public float enemiesDefeated;
 }

@@ -18,6 +18,7 @@ public class EndScreen : MonoBehaviour
     [SerializeField] private TextMeshProUGUI teleportStats;
 
     [SerializeField] private TextMeshProUGUI totalDamageText;
+    [SerializeField] private TextMeshProUGUI enemiesDefeatedText;
 
     private void OnEnable() {
         PlayerMovement.Instance.OnPlayerDeath += OnPlayerDeath;
@@ -50,6 +51,7 @@ public class EndScreen : MonoBehaviour
         orbitStats.text = $"Orbit damage: {stats.orbitDamage}, DPS: {(int)stats.orbitDamage / (int)stats.timeElapsed}";
         teleportStats.text = $"Teleport damage: {stats.teleportDamage}, DPS: {(int)stats.teleportDamage / (int)stats.timeElapsed}";
         totalDamageText.text = $"Total damage: {stats.totalDamage}, DPS: {(int)stats.totalDamage / (int)stats.timeElapsed}";
+        enemiesDefeatedText.text = $"Enemies defeated: {stats.enemiesDefeated}";
     }
 
     public void RestartGame() {
