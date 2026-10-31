@@ -8,6 +8,7 @@ public class PlayerMovement : MonoBehaviour, IDamageable
     public static PlayerMovement Instance { get; private set; }
 
     private Rigidbody2D rb;
+    private Animator animator;
     public Vector2 movement { get; private set; }
 
     [SerializeField] private float baseMoveSpeed;
@@ -32,6 +33,7 @@ public class PlayerMovement : MonoBehaviour, IDamageable
     private void Awake() {
         rb = GetComponent<Rigidbody2D>();
         playerSprite = GetComponentInChildren<SpriteRenderer>();
+        animator = GetComponentInChildren<Animator>();
 
         if (Instance == null) {
             Instance = this;
@@ -49,6 +51,8 @@ public class PlayerMovement : MonoBehaviour, IDamageable
 
     private void Update() {
         movement = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+
+        animator.SetBool("IsMoving", movement.sqrMagnitude > 0);
 
         if (Mathf.Abs(movement.x) > 0.01f) {
             playerSprite.flipX = movement.x < 0f;
