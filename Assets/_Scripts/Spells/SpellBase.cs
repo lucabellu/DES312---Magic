@@ -34,7 +34,7 @@ public abstract class SpellBase : MonoBehaviour
         float damage;
 
         if (collision.TryGetComponent<Enemy>(out Enemy enemy)) {
-            enemy.OnDamaged(damage = isManaPowered ? poweredDamage : poweredDamage * 2f);
+            enemy.OnDamaged(damage = isManaPowered ? poweredDamage * 2f : poweredDamage);
             CastSpell.Instance.UpdateStat(spellType, poweredDamage);
             if (knockbackEnemy) {
                 enemy.ApplyKnockback(CastSpell.Instance.transform.position, 5f);

@@ -95,6 +95,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   scrollPrefab: {fileID: 8797338487732194096, guid: c84ba341de05b4742ad6f2b8c8c8b242, type: 3}
+  manaPickupPrefab: {fileID: 8587557657452960457, guid: c7e84f698461c0a40934ec634cad3d02, type: 3}
   bigEnemyHealthMulti: 5
   stopDistance: 4
   isMenuEnemy: 0
