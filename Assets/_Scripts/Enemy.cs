@@ -16,6 +16,7 @@ public class Enemy : MonoBehaviour, IDamageable
 
     private float scrollDropChance;
     [SerializeField] private GameObject scrollPrefab;
+    [SerializeField] private GameObject manaPickupPrefab;
     [SerializeField] private float bigEnemyHealthMulti = 1f;
 
     [SerializeField] private float stopDistance;
@@ -130,6 +131,9 @@ public class Enemy : MonoBehaviour, IDamageable
             TrySpawnScroll();
             EnemyCounter.Instance.IncreaseCounter();
             CastSpell.Instance.enemiesDefeated++;
+
+            Instantiate(manaPickupPrefab, transform.position, Quaternion.identity);
+
             Destroy(gameObject);
         }
     }

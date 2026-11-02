@@ -26,6 +26,7 @@ public class CastSpell : MonoBehaviour
     private int mana;
     public Action<float> OnManaChanged;
     private bool manaCharged = false;
+    [SerializeField] private int manaPickupAmount = 10;
 
     public bool canSpawnFollowOrb = true;
 
@@ -386,7 +387,7 @@ public class CastSpell : MonoBehaviour
 
     public void ChangeMana(bool increase) {
         if (increase) {
-            mana = Mathf.Min(100, mana += 10);
+            mana = Mathf.Min(100, mana += manaPickupAmount);
             if (mana == 100) manaCharged = true;
         } else {
             mana = 0;
