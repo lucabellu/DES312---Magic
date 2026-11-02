@@ -4,9 +4,15 @@ using UnityEngine.UI;
 public class ManaUI : MonoBehaviour
 {
     [SerializeField] private Image manaBar;
+    [SerializeField] private float duration;
+
+    [SerializeField] private Color colour1;
+    [SerializeField] private Color colour2;
 
     private void Start() {
         manaBar.fillAmount = 0;
+
+        manaBar.color = colour2;
     }
 
     private void OnEnable() {
@@ -19,5 +25,16 @@ public class ManaUI : MonoBehaviour
 
     private void CastSpell_OnManaChanged(float value) {
         manaBar.fillAmount = value;
+
+        if (manaBar.fillAmount != 1) manaBar.color = colour2;
+    }
+
+    private void Update() {
+        if (manaBar.fillAmount == 1) {
+
+            float t = Mathf.PingPong(Time.time, duration) / duration;
+
+            manaBar.color = Color.Lerp(colour1, colour2, t);
+        }
     }
 }

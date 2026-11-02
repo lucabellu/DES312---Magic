@@ -728,6 +728,7 @@ MonoBehaviour:
   scrollSprites:
   - {fileID: 2903848411162822477, guid: 00342bf121edc11439c846f1f95fc5ef, type: 3}
   - {fileID: 5798485818029744895, guid: 993fbe54887bfc649a10307abd088b3b, type: 3}
+  manaPickupAmount: 10
   canSpawnFollowOrb: 1
   spellThresholdEntries:
   - spellType: 0
@@ -2674,7 +2675,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -6607481912129624618, guid: 56e77ce4a6fb6154a9a51a1d30d3c538, type: 3}
+  m_Sprite: {fileID: 6449244105898160299, guid: b3c726eb55738aa4686870682347ff4d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

@@ -5423,6 +5423,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ManaUI
   manaBar: {fileID: 1926334530}
+  duration: 0
+  colour1: {r: 0.6039216, g: 0.46666667, b: 0.83137256, a: 0}
+  colour2: {r: 0.47843137, g: 0.3372549, b: 0.70980394, a: 0}
 --- !u!1 &1351901178
 GameObject:
   m_ObjectHideFlags: 0
@@ -7732,14 +7735,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.47650698, g: 0.33708617, b: 0.7075472, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1680432449452392191, guid: d857fd75e8d0ec44ea8c1eba46f69b27, type: 3}
+  m_Sprite: {fileID: -6095778582064710142, guid: bad3d2bf735abb94082d0de30b475c63, type: 3}
   m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1

@@ -33,7 +33,7 @@ public class ManaPickup : MonoBehaviour
         elapsed = 0f;
         while (elapsed < animationDuration) {
             float t = elapsed / animationDuration;
-            float easedT = Mathf.Pow(t, 2);
+            float easedT = Mathf.Pow(t, 3);
             transform.position = Vector3.Lerp(awayPos, player.position, easedT);
             elapsed += Time.deltaTime;
             yield return null;
