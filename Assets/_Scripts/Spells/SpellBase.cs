@@ -12,6 +12,7 @@ public abstract class SpellBase : MonoBehaviour
     [SerializeField] private float powerMultiplier = 5f;
 
     public float power;
+    public bool isManaPowered = false;
 
     [SerializeField] private SpellType spellType;
 
@@ -29,8 +30,11 @@ public abstract class SpellBase : MonoBehaviour
     }
 
     protected virtual void OnTriggerEnter2D(Collider2D collision) {
+
+        float damage;
+
         if (collision.TryGetComponent<Enemy>(out Enemy enemy)) {
-            enemy.OnDamaged(poweredDamage);
+            enemy.OnDamaged(damage = isManaPowered ? poweredDamage : poweredDamage * 2f);
             CastSpell.Instance.UpdateStat(spellType, poweredDamage);
             if (knockbackEnemy) {
                 enemy.ApplyKnockback(CastSpell.Instance.transform.position, 5f);

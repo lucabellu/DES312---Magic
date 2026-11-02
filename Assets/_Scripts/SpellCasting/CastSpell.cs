@@ -23,6 +23,10 @@ public class CastSpell : MonoBehaviour
 
     public Action<SpellType, ScrollUI> OnScrollChange;
 
+    private int mana;
+    public Action<float> OnManaChanged;
+    private bool manaCharged = false;
+
     public bool canSpawnFollowOrb = true;
 
     private Dictionary<SpellType, int> spellUsageCount = new Dictionary<SpellType, int>();
@@ -171,6 +175,8 @@ public class CastSpell : MonoBehaviour
         fireball.target = target;
         fireball.destroyOnHit = destroyOnHit;
         fireball.speed = upgraded ? 5 : 3;
+
+        CheckPowerAttack(fireball);
     }
 
     private void Teleport(float power) {
@@ -186,8 +192,18 @@ public class CastSpell : MonoBehaviour
     }
 
     private void AreaAffect(Vector3 position, float power, float radius, bool freeze) {
-        float damage = 10f;
-        float freezeDuration = 1f;
+
+        float damage;
+        float freezeDuration;
+
+        if (manaCharged) {
+            damage = 20f;
+            freezeDuration = 2f;
+            ChangeMana(false);
+        } else {
+            damage = 10f;
+            freezeDuration = 1f;
+        }
 
         StartCoroutine(TeleportEffect());
 
@@ -195,7 +211,7 @@ public class CastSpell : MonoBehaviour
         foreach (Collider2D colider in enemyColiders) {
             if (colider.TryGetComponent<Enemy>(out Enemy enemy)) {
                 if (freeze) {
-                    enemy.ApplyKnockback(transform.position, 5f);
+                    enemy.ApplyKnockback(transform.position, 6f);
                     enemy.FreezeEnemy(freezeDuration);
                     enemy.OnDamaged(damage);
                     CastSpell.Instance.UpdateStat(SpellType.Teleport, damage);
@@ -216,7 +232,13 @@ public class CastSpell : MonoBehaviour
     }
 
     private void Heal(float power) {
-        PlayerMovement.Instance.Heal(10 + power * 10);
+
+        if (manaCharged) {
+            PlayerMovement.Instance.Heal(10 + power * 20);
+            ChangeMana(false);
+        } else {
+            PlayerMovement.Instance.Heal(10 + power * 10);
+        }
     }
 
     private void Orbit(float power) {
@@ -236,6 +258,8 @@ public class CastSpell : MonoBehaviour
         orb.power = power;
         orb.reverseDirection = reverse;
         orb.knockbackEnemy = applyKnockback;
+
+        CheckPowerAttack(orb);
     }
 
     private void Follow(float power) {
@@ -253,11 +277,20 @@ public class CastSpell : MonoBehaviour
         if (tier == SpellUpgrade.Upgrade2) PlayerMovement.Instance.SetMoveSpeed(true);
 
         canSpawnFollowOrb = false;
+
+        CheckPowerAttack(orb);
     }
 
     private void Freeze(float power) {
         foreach (Transform enemy in EnemySpawner.Instance.enemies) {
-            enemy.GetComponent<Enemy>().FreezeEnemy(freezeDuration + power * 2);
+
+            if (manaCharged) {
+                enemy.GetComponent<Enemy>().FreezeEnemy(freezeDuration * 2 + power * 2);
+                ChangeMana(false);
+            } else {
+                enemy.GetComponent<Enemy>().FreezeEnemy(freezeDuration + power * 2);
+            }
+            
         }
     }
 
@@ -349,6 +382,28 @@ public class CastSpell : MonoBehaviour
         stats.enemiesDefeated = enemiesDefeated;
 
         return stats;
+    }
+
+    public void ChangeMana(bool increase) {
+        if (increase) {
+            mana = Mathf.Min(100, mana += 10);
+            if (mana == 100) manaCharged = true;
+        } else {
+            mana = 0;
+            manaCharged = false;
+        }
+
+        OnManaChanged?.Invoke(mana*0.01f);
+    }
+
+    public void CheckPowerAttack(SpellBase spellBase) {
+        if (manaCharged) {
+            spellBase.isManaPowered = true;
+            spellBase.transform.GetComponentInChildren<SpriteRenderer>().color = Color.purple;
+            spellBase.transform.GetComponent<TrailRenderer>().startColor = Color.purple;
+            spellBase.transform.GetComponent<TrailRenderer>().endColor = Color.purple;
+            ChangeMana(false);
+        }
     }
 }
 

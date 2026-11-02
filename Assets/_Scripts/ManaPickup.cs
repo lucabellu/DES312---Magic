@@ -41,6 +41,8 @@ public class ManaPickup : MonoBehaviour
 
         transform.position = player.position;
 
+        CastSpell.Instance.ChangeMana(true);
+
         Destroy(gameObject);
 
         isAnimating = false;
