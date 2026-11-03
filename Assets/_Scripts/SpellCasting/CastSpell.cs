@@ -216,7 +216,7 @@ public class CastSpell : MonoBehaviour
             if (colider.TryGetComponent<Enemy>(out Enemy enemy)) {
                 if (freeze) {
                     enemy.ApplyKnockback(transform.position, 6f);
-                    enemy.FreezeEnemy(freezeDuration);
+                    enemy.FreezeEnemy(freezeDuration, false);
                     enemy.OnDamaged(damage);
                     CastSpell.Instance.UpdateStat(SpellType.Teleport, damage);
                 } else {

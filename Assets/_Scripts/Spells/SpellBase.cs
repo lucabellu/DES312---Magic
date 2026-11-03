@@ -38,7 +38,7 @@ public abstract class SpellBase : MonoBehaviour
             CastSpell.Instance.UpdateStat(spellType, poweredDamage);
             if (knockbackEnemy) {
                 enemy.ApplyKnockback(CastSpell.Instance.transform.position, 5f);
-                enemy.FreezeEnemy(0.5f);
+                enemy.FreezeEnemy(0.5f, false);
             }
             if (destroyOnHit) Destroy(gameObject);
         }
