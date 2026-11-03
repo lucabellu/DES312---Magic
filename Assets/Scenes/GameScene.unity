@@ -5423,9 +5423,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ManaUI
   manaBar: {fileID: 1926334530}
-  duration: 0
-  colour1: {r: 0.6039216, g: 0.46666667, b: 0.83137256, a: 0}
-  colour2: {r: 0.47843137, g: 0.3372549, b: 0.70980394, a: 0}
+  duration: 1
+  colour1: {r: 0.6039216, g: 0.46666667, b: 0.83137256, a: 1}
+  colour2: {r: 0.47843137, g: 0.3372549, b: 0.70980394, a: 1}
 --- !u!1 &1351901178
 GameObject:
   m_ObjectHideFlags: 0
@@ -7747,7 +7747,7 @@ MonoBehaviour:
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 1
-  m_FillAmount: 0.473
+  m_FillAmount: 0.538
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0

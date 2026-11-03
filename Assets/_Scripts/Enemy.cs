@@ -138,10 +138,10 @@ public class Enemy : MonoBehaviour, IDamageable
         }
     }
 
-    public void FreezeEnemy(float duration) {
+    public void FreezeEnemy(float duration, bool manaFreeze) {
         canMove = false;
         isFrozen = true;
-        spriteRenderer.color = Color.blue;
+        spriteRenderer.color = manaFreeze ? Color.purple : Color.blue;
         StartCoroutine(UnfreezeEnemy(duration));
     }
 

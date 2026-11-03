@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class CastSpell : MonoBehaviour
@@ -159,17 +160,19 @@ public class CastSpell : MonoBehaviour
         Transform closestEnemy = GetClosestEnemy(EnemySpawner.Instance.enemies);
 
         if (tier == SpellUpgrade.Base) {
-            SpawnFireball(power, GetClosestEnemy(EnemySpawner.Instance.enemies), true, tier != SpellUpgrade.Base);
+            SpawnFireball(power, GetClosestEnemy(EnemySpawner.Instance.enemies), true, tier != SpellUpgrade.Base, manaCharged);
         } else {
 
             Transform randomEnemy = EnemySpawner.Instance.enemies[UnityEngine.Random.Range(0, EnemySpawner.Instance.enemies.Count)];
 
-            SpawnFireball(power, GetClosestEnemy(EnemySpawner.Instance.enemies), tier == SpellUpgrade.Upgrade1, tier != SpellUpgrade.Base);
-            SpawnFireball(power, randomEnemy, tier == SpellUpgrade.Upgrade1, tier != SpellUpgrade.Base);
+            bool manaPowered = manaCharged; //so it is applied to both
+
+            SpawnFireball(power, GetClosestEnemy(EnemySpawner.Instance.enemies), tier == SpellUpgrade.Upgrade1, tier != SpellUpgrade.Base, manaPowered);
+            SpawnFireball(power, randomEnemy, tier == SpellUpgrade.Upgrade1, tier != SpellUpgrade.Base, manaPowered);
         }
     }
 
-    private void SpawnFireball(float power, Transform target, bool destroyOnHit, bool upgraded) {
+    private void SpawnFireball(float power, Transform target, bool destroyOnHit, bool upgraded, bool manaPowered) {
         GameObject fireballProjectile = Instantiate(this.fireballProjectile, transform.position, Quaternion.identity);
         Fireball fireball = fireballProjectile.GetComponent<Fireball>();
         fireball.power = power;
@@ -177,7 +180,7 @@ public class CastSpell : MonoBehaviour
         fireball.destroyOnHit = destroyOnHit;
         fireball.speed = upgraded ? 5 : 3;
 
-        CheckPowerAttack(fireball);
+        if (manaPowered) UsePowerAttack(fireball);
     }
 
     private void Teleport(float power) {
@@ -246,21 +249,23 @@ public class CastSpell : MonoBehaviour
 
         SpellUpgrade tier = GetUpgradeType(SpellType.Orbit);
 
-        SpawnOrbit(power, false, tier != SpellUpgrade.Base);
+        bool manaPowered = manaCharged;
+
+        SpawnOrbit(power, false, tier != SpellUpgrade.Base, manaPowered);
 
         if (tier == SpellUpgrade.Upgrade2) {
-            SpawnOrbit(power, true, true);
+            SpawnOrbit(power, true, true, manaPowered);
         }
     }
 
-    private void SpawnOrbit(float power, bool reverse, bool applyKnockback) {
+    private void SpawnOrbit(float power, bool reverse, bool applyKnockback, bool manaPowered) {
         GameObject orbitPrefab = Instantiate(this.orbitPrefab);
         RotatingOrb orb = orbitPrefab.GetComponent<RotatingOrb>();
         orb.power = power;
         orb.reverseDirection = reverse;
         orb.knockbackEnemy = applyKnockback;
 
-        CheckPowerAttack(orb);
+        if (manaPowered) UsePowerAttack(orb);
     }
 
     private void Follow(float power) {
@@ -279,17 +284,17 @@ public class CastSpell : MonoBehaviour
 
         canSpawnFollowOrb = false;
 
-        CheckPowerAttack(orb);
+        UsePowerAttack(orb);
     }
 
     private void Freeze(float power) {
         foreach (Transform enemy in EnemySpawner.Instance.enemies) {
 
             if (manaCharged) {
-                enemy.GetComponent<Enemy>().FreezeEnemy(freezeDuration * 2 + power * 2);
+                enemy.GetComponent<Enemy>().FreezeEnemy(freezeDuration * 2 + power * 2, true);
                 ChangeMana(false);
             } else {
-                enemy.GetComponent<Enemy>().FreezeEnemy(freezeDuration + power * 2);
+                enemy.GetComponent<Enemy>().FreezeEnemy(freezeDuration + power * 2, false);
             }
             
         }
@@ -397,14 +402,12 @@ public class CastSpell : MonoBehaviour
         OnManaChanged?.Invoke(mana*0.01f);
     }
 
-    public void CheckPowerAttack(SpellBase spellBase) {
-        if (manaCharged) {
-            spellBase.isManaPowered = true;
-            spellBase.transform.GetComponentInChildren<SpriteRenderer>().color = Color.purple;
-            spellBase.transform.GetComponent<TrailRenderer>().startColor = Color.purple;
-            spellBase.transform.GetComponent<TrailRenderer>().endColor = Color.purple;
-            ChangeMana(false);
-        }
+    public void UsePowerAttack(SpellBase spellBase) {
+        spellBase.isManaPowered = true;
+        spellBase.transform.GetComponentInChildren<SpriteRenderer>().color = Color.purple;
+        spellBase.transform.GetComponent<TrailRenderer>().startColor = Color.purple;
+        spellBase.transform.GetComponent<TrailRenderer>().endColor = Color.purple;
+        ChangeMana(false);
     }
 }
 
