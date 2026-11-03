@@ -284,7 +284,7 @@ public class CastSpell : MonoBehaviour
 
         canSpawnFollowOrb = false;
 
-        UsePowerAttack(orb);
+        if (manaCharged) UsePowerAttack(orb);
     }
 
     private void Freeze(float power) {
