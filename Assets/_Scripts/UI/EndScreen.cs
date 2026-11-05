@@ -46,11 +46,11 @@ public class EndScreen : MonoBehaviour
 
     public void SetStats(GameStats stats) {
         timeLastedText.text = $"Time lasted: {Mathf.Floor(stats.timeElapsed / 60).ToString("00") + " : " + Mathf.FloorToInt(stats.timeElapsed % 60).ToString("00")}";
-        fireballStats.text = $"Fireball damage: {stats.fireballDamage}, DPS: {(int)stats.fireballDamage / (int)stats.timeElapsed}";
-        followStats.text = $"Follow damage: {stats.followDamage}, DPS: {(int)stats.followDamage / (int)stats.timeElapsed}";
-        orbitStats.text = $"Orbit damage: {stats.orbitDamage}, DPS: {(int)stats.orbitDamage / (int)stats.timeElapsed}";
-        teleportStats.text = $"Teleport damage: {stats.teleportDamage}, DPS: {(int)stats.teleportDamage / (int)stats.timeElapsed}";
-        totalDamageText.text = $"Total damage: {stats.totalDamage}, DPS: {(int)stats.totalDamage / (int)stats.timeElapsed}";
+        fireballStats.text = $"Fireball damage: {stats.fireballDamage}, DPS: {stats.fireballDamage / stats.timeElapsed:F1}";
+        followStats.text = $"Follow damage: {stats.followDamage}, DPS: {stats.followDamage / stats.timeElapsed:F1}";
+        orbitStats.text = $"Orbit damage: {stats.orbitDamage}, DPS: {stats.orbitDamage / stats.timeElapsed:F1}";
+        teleportStats.text = $"Teleport damage: {stats.teleportDamage}, DPS: {stats.teleportDamage / stats.timeElapsed:F1}";
+        totalDamageText.text = $"Total damage: {stats.totalDamage}, DPS: {stats.totalDamage / stats.timeElapsed:F1}";
         enemiesDefeatedText.text = $"Enemies defeated: {stats.enemiesDefeated}";
     }
 
