@@ -1625,7 +1625,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa6fa4f91bd02f44c8b4682bb2fb606c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_NextSceneName: 
+  m_NextSceneName: GameScene
   m_EnvironmentName: 
 --- !u!1001 &1810374959883231102
 PrefabInstance:
