@@ -1,5 +1,8 @@
+using Abertay.Analytics;
 using System;
+using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -30,8 +33,23 @@ public class EndScreen : MonoBehaviour
 
 
     private void OnPlayerDeath() {
-        SetStats(CastSpell.Instance.Stats());
+
+        GameStats stats = CastSpell.Instance.Stats();
+
+        SetStats(stats);
         ShowMenu();
+
+        Dictionary<string, object> parameters = new Dictionary<string, object>()
+            {
+                { "Time lasted",  stats.timeElapsed },
+                { "Fireball damage",  stats.fireballDamage },
+                { "Follow damage", stats.followDamage },
+                {"Orbit damage", stats.orbitDamage },
+                {"Teleport damage", stats.teleportDamage },
+                {"Total damage", stats.totalDamage },
+                {"Enemies defeated", stats.enemiesDefeated }
+            };
+        AnalyticsManager.SendCustomEvent(AnalyticsManager.GetCurrentSessionID(), parameters);
     }
 
     private void Awake() {

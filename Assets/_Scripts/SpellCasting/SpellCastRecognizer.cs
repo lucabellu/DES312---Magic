@@ -10,7 +10,7 @@ public class SpellCastRecognizer : MonoBehaviour {
 
     private Dictionary<string, SpellTemplate> spellLookup;
 
-    public event Action<SpellTemplate, float> SpellCast;
+    public event Action<SpellTemplate, float, bool> SpellCast;
 
     private void OnEnable() {
         strokeInput.StrokeCompleted += StrokeInput_StrokeCompleted; ;
@@ -51,10 +51,10 @@ public class SpellCastRecognizer : MonoBehaviour {
         spellLookup.TryGetValue(castResult.Match.Name, out SpellTemplate spell);
 
         if (castResult.Score <= spell.spellActivateThreshold) {
-            //fail effect
+            SpellCast?.Invoke(spell, castResult.Score, false);
             return;
         }
 
-        SpellCast?.Invoke(spell, castResult.Score);
+        SpellCast?.Invoke(spell, castResult.Score, true);
     }
 }

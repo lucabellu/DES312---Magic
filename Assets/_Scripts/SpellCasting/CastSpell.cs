@@ -1,8 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
+using Abertay.Analytics;
 
 public class CastSpell : MonoBehaviour
 {
@@ -49,6 +49,9 @@ public class CastSpell : MonoBehaviour
     private float followDamage;
     private float teleportDamage;
     public int enemiesDefeated;
+    private int spellsCast;
+    private int spellsFailed;
+
 
 
     private void Awake() {
@@ -71,6 +74,8 @@ public class CastSpell : MonoBehaviour
         followDamage = 0;
         teleportDamage = 0;
         enemiesDefeated = 0;
+        spellsCast = 0;
+        spellsFailed = 0;
     }
 
 
@@ -91,7 +96,13 @@ public class CastSpell : MonoBehaviour
     }
 
 
-    private void SpellCastRecognizer_SpellCast(SpellTemplate spell, float score) {
+    private void SpellCastRecognizer_SpellCast(SpellTemplate spell, float score, bool success) {
+
+        if (!success) {
+            spellsFailed++;
+            return;
+        }
+
 
         if (spell.spellType == SpellType.Heal || spell.spellType == SpellType.Freeze) { // for 1 use consumable scroll spells
             if (!CanCastScrollSpell(spell)) {
@@ -120,8 +131,9 @@ public class CastSpell : MonoBehaviour
 
     private void ActivateSpell(SpellType spellType, float power) {
 
-        StartCoroutine(ShowMagicCircle());
+        spellsCast++;
 
+        StartCoroutine(ShowMagicCircle());
 
         spellUsageCount[spellType]++;
 
@@ -424,4 +436,6 @@ public struct GameStats {
     public float teleportDamage;
     public float totalDamage;
     public float enemiesDefeated;
+    public int spellsCast;
+    public int spellsFailed;
 }
