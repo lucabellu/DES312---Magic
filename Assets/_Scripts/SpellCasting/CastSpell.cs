@@ -398,6 +398,8 @@ public class CastSpell : MonoBehaviour
         stats.teleportDamage = (int)teleportDamage;
         stats.totalDamage = (int)fireballDamage + (int)orbitDamage + (int)followDamage + (int)teleportDamage;
         stats.enemiesDefeated = enemiesDefeated;
+        stats.spellsCast = spellsCast;
+        stats.spellsFailed = spellsFailed;
 
         return stats;
     }
