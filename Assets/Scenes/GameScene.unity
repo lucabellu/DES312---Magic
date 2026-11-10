@@ -8324,8 +8324,7 @@ MonoBehaviour:
   enemyDamage: 5
   enemyHealth: 10
   scrollDropChance: 0.2
-  enemies:
-  - {fileID: 0}
+  enemies: []
   maxEnemiesCount: 100
   enemySprites:
   - {fileID: 21300000, guid: 12c0d95a6fd45b54eac3416017e7cbf3, type: 3}
