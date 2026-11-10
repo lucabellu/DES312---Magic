@@ -47,7 +47,9 @@ public class EndScreen : MonoBehaviour
                 {"Orbit damage", stats.orbitDamage },
                 {"Teleport damage", stats.teleportDamage },
                 {"Total damage", stats.totalDamage },
-                {"Enemies defeated", stats.enemiesDefeated }
+                {"Enemies defeated", stats.enemiesDefeated },
+                {"Spells cast", stats.spellsCast },
+                {"Spells failed", stats.spellsFailed }
             };
         AnalyticsManager.SendCustomEvent(AnalyticsManager.GetCurrentSessionID(), parameters);
     }
