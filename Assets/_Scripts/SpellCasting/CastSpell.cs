@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using Abertay.Analytics;
 
 public class CastSpell : MonoBehaviour
 {
@@ -289,7 +288,7 @@ public class CastSpell : MonoBehaviour
         orb.power = power;
         orb.camera = camera;
 
-        orb.maxSpeed = tier == SpellUpgrade.Base ? 15 : 50;
+        orb.maxSpeed = tier == SpellUpgrade.Base ? 15 : 40;
         orb.lifeTime = tier == SpellUpgrade.Base ? 7 : 10;
 
         if (tier == SpellUpgrade.Upgrade2) PlayerMovement.Instance.SetMoveSpeed(true);

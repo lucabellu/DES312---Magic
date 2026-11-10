@@ -154,13 +154,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3bbcfb4adb56c54aaff7e7b9cb078c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fireball
-  baseDamage: 3
+  baseDamage: 4
   baseSpeed: 5
   baseLifetime: 5
   destroyOnHit: 0
   knockbackEnemy: 0
   powerMultiplier: 2
   power: 0
+  isManaPowered: 0
+  spellType: 0
   target: {fileID: 0}
   speed: 0
 --- !u!50 &4760207883580026615

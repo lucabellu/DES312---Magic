@@ -250,8 +250,9 @@ MonoBehaviour:
   baseLifetime: 10
   destroyOnHit: 0
   knockbackEnemy: 0
-  powerMultiplier: 4
+  powerMultiplier: 1.5
   power: 0
+  isManaPowered: 0
   spellType: 3
   lagTime: 0.1
   maxSpeed: 50

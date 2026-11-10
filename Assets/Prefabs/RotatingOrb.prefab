@@ -245,12 +245,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0aeff6cb48ea5bb41809860e3b4095d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RotatingOrb
-  baseDamage: 4
-  baseSpeed: 1
+  baseDamage: 5
+  baseSpeed: 2
   baseLifetime: 5
   destroyOnHit: 0
   knockbackEnemy: 0
-  powerMultiplier: 1
+  powerMultiplier: 1.5
   power: 0
   isManaPowered: 0
   spellType: 2
