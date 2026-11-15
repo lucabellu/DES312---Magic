@@ -1552,7 +1552,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: ee893ceadaf9fef4f93b7dfdcc5e059a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1650,6 +1650,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StrokeVisualizer
   strokeInput: {fileID: 363745723}
   cam: {fileID: 1154535551}
+  normalColour: {r: 0.8627451, g: 0.8235294, b: 0.6039216, a: 1}
+  poweredColour: {r: 0.5070396, g: 0.21293166, b: 0.8207547, a: 1}
+  normalIntensity: 1
+  poweredIntensity: 3
 --- !u!114 &363745723
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3597,8 +3601,8 @@ MonoBehaviour:
   - {fileID: 4937254120207176121, guid: 540be247c3a6aa54a83e7700a98685c6, type: 3}
   - {fileID: -5017572320089744931, guid: 540be247c3a6aa54a83e7700a98685c6, type: 3}
   rockPrefab: {fileID: 5400564864555715479, guid: 458c6c44085dd004bb95b2e15320a595, type: 3}
-  rocksCount: 1000
-  spawnRange: 1000
+  rocksCount: 800
+  spawnRange: 300
 --- !u!4 &798324505
 Transform:
   m_ObjectHideFlags: 0

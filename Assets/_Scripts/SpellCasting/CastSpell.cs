@@ -25,6 +25,7 @@ public class CastSpell : MonoBehaviour
 
     private int mana;
     public Action<float> OnManaChanged;
+    public Action<bool> OnManaCharged;
     private bool manaCharged = false;
     [SerializeField] private int manaPickupAmount = 10;
 
@@ -406,10 +407,14 @@ public class CastSpell : MonoBehaviour
     public void ChangeMana(bool increase) {
         if (increase) {
             mana = Mathf.Min(100, mana += manaPickupAmount);
-            if (mana == 100) manaCharged = true;
+            if (mana == 100) { 
+                manaCharged = true;
+                OnManaCharged?.Invoke(true);
+            }
         } else {
             mana = 0;
             manaCharged = false;
+            OnManaCharged?.Invoke(false);
         }
 
         OnManaChanged?.Invoke(mana*0.01f);

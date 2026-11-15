@@ -1527,7 +1527,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: ee893ceadaf9fef4f93b7dfdcc5e059a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1625,6 +1625,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StrokeVisualizer
   strokeInput: {fileID: 894749786}
   cam: {fileID: 1245689605}
+  normalColour: {r: 0.8627451, g: 0.8235294, b: 0.6039216, a: 1}
+  poweredColour: {r: 0.5070396, g: 0.21293166, b: 0.8207547, a: 1}
+  normalIntensity: 1
+  poweredIntensity: 3
 --- !u!114 &894749786
 MonoBehaviour:
   m_ObjectHideFlags: 0
