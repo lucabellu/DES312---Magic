@@ -8546,17 +8546,17 @@ MonoBehaviour:
   canSpawnFollowOrb: 1
   spellThresholdEntries:
   - spellType: 0
-    thresholds: {x: 10, y: 30}
+    thresholds: {x: 20, y: 40}
   - spellType: 1
     thresholds: {x: 5, y: 10}
   - spellType: 2
     thresholds: {x: 10, y: 20}
   - spellType: 3
-    thresholds: {x: 5, y: 12}
+    thresholds: {x: 5, y: 10}
   - spellType: 4
-    thresholds: {x: 5, y: 10}
+    thresholds: {x: 10, y: 20}
   - spellType: 5
-    thresholds: {x: 5, y: 10}
+    thresholds: {x: 10, y: 20}
   enemiesDefeated: 0
 --- !u!4 &2069322186
 Transform:
