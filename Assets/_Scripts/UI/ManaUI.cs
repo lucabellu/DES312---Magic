@@ -26,11 +26,11 @@ public class ManaUI : MonoBehaviour
     private void CastSpell_OnManaChanged(float value) {
         manaBar.fillAmount = value;
 
-        if (manaBar.fillAmount != 1) manaBar.color = colour2;
+        if (manaBar.fillAmount <= 0.5f) manaBar.color = colour2;
     }
 
     private void Update() {
-        if (manaBar.fillAmount == 1) {
+        if (manaBar.fillAmount >= 0.5f) {
 
             float t = Mathf.PingPong(Time.time, duration) / duration;
 

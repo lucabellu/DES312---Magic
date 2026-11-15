@@ -24,6 +24,7 @@ public class CastSpell : MonoBehaviour
     public Action<SpellType, ScrollUI> OnScrollChange;
 
     private int mana;
+    [SerializeField] private int maxMana;
     public Action<float> OnManaChanged;
     public Action<bool> OnManaCharged;
     private bool manaCharged = false;
@@ -406,18 +407,22 @@ public class CastSpell : MonoBehaviour
 
     public void ChangeMana(bool increase) {
         if (increase) {
-            mana = Mathf.Min(100, mana += manaPickupAmount);
-            if (mana == 100) { 
+            mana = Mathf.Min(maxMana, mana += manaPickupAmount);
+            if (mana >= 100) { 
                 manaCharged = true;
                 OnManaCharged?.Invoke(true);
             }
         } else {
-            mana = 0;
+            mana -= 100;
             manaCharged = false;
             OnManaCharged?.Invoke(false);
         }
 
-        OnManaChanged?.Invoke(mana*0.01f);
+        OnManaChanged?.Invoke(mana*0.005f);
+    }
+
+    public bool ManaMaxed() {
+        return mana == maxMana;
     }
 
     public void UsePowerAttack(SpellBase spellBase) {

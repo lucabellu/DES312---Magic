@@ -10,7 +10,7 @@ public class ManaPickup : MonoBehaviour
     private bool isAnimating = false;
 
     private void OnTriggerEnter2D(Collider2D collision) {
-        if (collision.TryGetComponent<PlayerMovement>(out PlayerMovement player) && !isAnimating) {
+        if (collision.TryGetComponent<PlayerMovement>(out PlayerMovement player) && !isAnimating && !CastSpell.Instance.ManaMaxed()) {
             this.player = player.transform;
             StartCoroutine(AnimateTowardsPlayer());
         }

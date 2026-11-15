@@ -728,6 +728,7 @@ MonoBehaviour:
   scrollSprites:
   - {fileID: 2903848411162822477, guid: 00342bf121edc11439c846f1f95fc5ef, type: 3}
   - {fileID: 5798485818029744895, guid: 993fbe54887bfc649a10307abd088b3b, type: 3}
+  maxMana: 200
   manaPickupAmount: 10
   canSpawnFollowOrb: 1
   spellThresholdEntries:
