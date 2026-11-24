@@ -413,7 +413,7 @@ public class CastSpell : MonoBehaviour
                 OnManaCharged?.Invoke(true);
             }
         } else {
-            mana -= 100;
+            mana = Mathf.Max(0, mana -= 100);
             manaCharged = false;
             OnManaCharged?.Invoke(false);
         }
