@@ -182,6 +182,7 @@ public class CastSpell : MonoBehaviour
 
             SpawnFireball(power, GetClosestEnemy(EnemySpawner.Instance.enemies), tier == SpellUpgrade.Upgrade1, tier != SpellUpgrade.Base, manaPowered);
             SpawnFireball(power, randomEnemy, tier == SpellUpgrade.Upgrade1, tier != SpellUpgrade.Base, manaPowered);
+            SpawnFireball(power, randomEnemy, tier == SpellUpgrade.Upgrade1, tier != SpellUpgrade.Base, manaPowered);
         }
     }
 
@@ -203,8 +204,10 @@ public class CastSpell : MonoBehaviour
         transform.position = camera.ScreenToWorldPoint(Input.mousePosition);
         transform.position = new Vector3(transform.position.x, transform.position.y, 0);
 
-        if (tier != SpellUpgrade.Base) {
-            AreaAffect(transform.position, power, 10, tier == SpellUpgrade.Upgrade2);
+        if (tier == SpellUpgrade.Base) {
+            AreaAffect(transform.position, power, 10, false);
+        } else {
+            AreaAffect(transform.position, power, 15, tier == SpellUpgrade.Upgrade2);
         }
     }
 
