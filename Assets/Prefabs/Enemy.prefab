@@ -254,6 +254,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4064691554711577797}
   - component: {fileID: 5140513110980570833}
+  - component: {fileID: 2106655442303607669}
   m_Layer: 0
   m_Name: Sprite
   m_TagString: Untagged
@@ -336,3 +337,16 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &2106655442303607669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4224846722283866578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b7df1f22ab74234e8c4d84a93fa1889, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SortingOrderSetter
+  staticObject: 0
