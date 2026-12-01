@@ -15,7 +15,7 @@ MonoBehaviour:
   spellName: Freeze
   description: 
   spellType: 4
-  spellActivateThreshold: 0
+  spellActivateThreshold: 0.4
   upgrade1castAmount: 0
   upgrade2castAmount: 0
   powerCurve:

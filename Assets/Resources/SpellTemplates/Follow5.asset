@@ -1,0 +1,102 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f59da5718d519ce41841e1d895150079, type: 3}
+  m_Name: Follow5
+  m_EditorClassIdentifier: Assembly-CSharp::SpellTemplate
+  spellName: Follow5
+  description: 
+  spellType: 3
+  spellActivateThreshold: 0.75
+  upgrade1castAmount: 0
+  upgrade2castAmount: 0
+  powerCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  points:
+  - {x: 773.516, y: 397.40396}
+  - {x: 776.0882, y: 392.25955}
+  - {x: 777.3743, y: 388.40128}
+  - {x: 782.51874, y: 380.6847}
+  - {x: 790.2353, y: 372.9681}
+  - {x: 799.2379, y: 361.39325}
+  - {x: 809.52673, y: 349.81836}
+  - {x: 824.9598, y: 333.09912}
+  - {x: 840.3931, y: 317.66592}
+  - {x: 854.5401, y: 304.80496}
+  - {x: 864.8289, y: 294.51614}
+  - {x: 876.4037, y: 284.22742}
+  - {x: 885.40656, y: 275.2247}
+  - {x: 893.123, y: 268.79422}
+  - {x: 898.2675, y: 262.3637}
+  - {x: 903.4118, y: 257.21942}
+  - {x: 907.27014, y: 253.36108}
+  - {x: 909.8423, y: 249.50275}
+  - {x: 912.4144, y: 246.93059}
+  - {x: 905.98395, y: 244.35844}
+  - {x: 896.9813, y: 243.07227}
+  - {x: 889.26465, y: 243.07227}
+  - {x: 876.4037, y: 241.7862}
+  - {x: 863.5427, y: 240.5001}
+  - {x: 844.2513, y: 239.21404}
+  - {x: 819.8154, y: 237.92795}
+  - {x: 795.3797, y: 236.64178}
+  - {x: 776.0882, y: 234.06963}
+  - {x: 763.22723, y: 231.49747}
+  - {x: 751.65234, y: 230.21129}
+  - {x: 745.22186, y: 230.21129}
+  - {x: 742.6496, y: 228.92522}
+  - {x: 740.07745, y: 228.92522}
+  - {x: 740.07745, y: 232.78354}
+  - {x: 740.07745, y: 236.64178}
+  - {x: 740.07745, y: 239.21404}
+  - {x: 743.9358, y: 245.64452}
+  - {x: 747.794, y: 252.075}
+  - {x: 754.2245, y: 261.07764}
+  - {x: 760.655, y: 270.08038}
+  - {x: 772.2299, y: 282.94135}
+  - {x: 788.9492, y: 304.80496}
+  - {x: 805.6684, y: 324.0964}
+  - {x: 824.9598, y: 348.5323}
+  - {x: 841.67914, y: 370.39594}
+  - {x: 857.11224, y: 387.1152}
+  - {x: 871.2594, y: 403.83444}
+  - {x: 886.6925, y: 419.2676}
+  - {x: 898.2675, y: 429.5564}
+  - {x: 909.8423, y: 438.55908}
+  - {x: 918.8449, y: 446.27563}
+  - {x: 927.8476, y: 452.70612}
+  - {x: 934.2781, y: 459.1366}
+  - {x: 938.1364, y: 461.7088}
+  - {x: 941.99475, y: 464.281}
+  - {x: 944.5669, y: 468.13928}
+  - {x: 945.853, y: 470.7115}
