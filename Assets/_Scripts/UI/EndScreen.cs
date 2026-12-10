@@ -51,7 +51,7 @@ public class EndScreen : MonoBehaviour
                 {"Spells cast", stats.spellsCast },
                 {"Spells failed", stats.spellsFailed }
             };
-        AnalyticsManager.SendCustomEvent(AnalyticsManager.GetCurrentSessionID(), parameters);
+        //AnalyticsManager.SendCustomEvent(AnalyticsManager.GetCurrentSessionID(), parameters);
     }
 
     private void Awake() {
